@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Latihan Kuis UTS Bahasa Indonesia Kelas V SD</title>
+  <meta name="description" content="Latihan kuis interaktif UTS Bahasa Indonesia Kelas V SD dengan batas waktu 20 detik per soal, 40 soal pilihan ganda, dan hasil nilai langsung.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="questions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke isi utama</a>
+
+  <header class="topbar" id="app-topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#screen-start" id="brand-link" aria-label="Beranda Latihan Kuis Bahasa Indonesia Kelas V">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path>
+            <path d="M9 8h6"></path>
+            <path d="M9 12h4"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Kuis Bahasa Indonesia V</span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-icon" id="sound-toggle" aria-pressed="true" aria-label="Matikan efek suara">
+          <svg class="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+          <span class="btn-icon-label" id="sound-toggle-label">Suara Aktif</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-wrap">
+    <noscript>
+      <div class="container">
+        <section class="panel noscript-box" aria-label="Pemberitahuan JavaScript">
+          <h1>JavaScript perlu diaktifkan</h1>
+          <p>Kuis interaktif ini memerlukan JavaScript agar penghitung waktu 20 detik, pemeriksaan jawaban, dan penghitungan skor dapat berjalan di peramban.</p>
+        </section>
+      </div>
+    </noscript>
+
+    <!-- Layar 1: Isi Nama & Pengaturan Mulai -->
+    <section id="screen-start" class="container screen screen--active" aria-labelledby="start-heading">
+      <div class="start-layout">
+        <div class="panel start-panel">
+          <div class="start-header">
+            <h1 id="start-heading">Latihan Soal UTS Bahasa Indonesia</h1>
+            <p class="lead">Kelas V SD, Kurikulum Merdeka Bab 1 sampai Bab 3.</p>
+          </div>
+
+          <dl class="fact-strip" aria-label="Rincian latihan soal">
+            <div class="fact-item">
+              <dt>Jumlah Soal</dt>
+              <dd class="tabular">40 butir</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Batas Waktu</dt>
+              <dd class="tabular">20 detik / soal</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Penilaian</dt>
+              <dd class="tabular">Nilai 0 - 100</dd>
+            </div>
+          </dl>
+
+          <form id="start-form" class="start-form" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="student-name">
+                Nama Lengkap Siswa <span class="label-req">(Wajib diisi)</span>
+              </label>
+              <input
+                class="field-input"
+                id="student-name"
+                name="studentName"
+                type="text"
+                autocomplete="name"
+                maxlength="60"
+                placeholder="Contoh: Nadia Putri Pratama"
+                aria-required="true"
+                aria-describedby="name-feedback"
+              >
+              <p class="field-helper" id="name-feedback" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="student-class">
+                Kelas <span class="label-opt">(Opsional)</span>
+              </label>
+              <input
+                class="field-input"
+                id="student-class"
+                name="studentClass"
+                type="text"
+                maxlength="30"
+                placeholder="Contoh: V-A / Absen 12"
+              >
+            </div>
+
+            <div class="start-actions">
+              <button type="submit" class="btn btn--primary btn--lg" id="btn-start-quiz">
+                Mulai Kuis Sekarang
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="history-section" aria-labelledby="history-heading">
+          <div class="history-head">
+            <h2 id="history-heading">Riwayat Nilai di Perangkat Ini</h2>
+            <button type="button" class="btn-link" id="btn-clear-history" hidden>Hapus Riwayat</button>
+          </div>
+          <div id="history-undo-bar" class="undo-bar" role="status" aria-live="polite" hidden>
+            <span>Riwayat nilai telah dihapus sementara.</span>
+            <button type="button" class="btn-link" id="btn-undo-clear">Urungkan</button>
+          </div>
+          <div id="history-empty" class="empty-well">
+            <p>Belum ada riwayat pengerjaan di perangkat ini.</p>
+            <p class="empty-sub">Isi namamu lalu selesaikan kuis agar nilai akhir dan catatan waktumu tersimpan di sini.</p>
+          </div>
+          <div id="history-table-wrap" class="table-wrap" hidden>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Nama Siswa</th>
+                  <th scope="col">Kelas</th>
+                  <th scope="col">Nilai</th>
+                  <th scope="col">Benar</th>
+                  <th scope="col">Poin</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Layar 2: Pengerjaan Kuis Aktif (Logika Quizizz) -->
+    <section id="screen-quiz" class="container screen" aria-labelledby="quiz-question-heading" hidden>
+      <div class="quiz-hud" aria-label="Informasi progres kuis">
+        <div class="hud-top">
+          <div class="hud-player">
+            <span class="hud-student-name" id="hud-student-name"></span>
+            <span class="hud-progress-text tabular" id="hud-progress-text">Soal 1 dari 40</span>
+          </div>
+
+          <div class="hud-stats">
+            <div class="stat-pill" aria-label="Jawaban benar">
+              <span class="stat-label">Benar</span>
+              <span class="stat-val tabular" id="hud-correct-count">0</span>
+            </div>
+            <div class="stat-pill stat-pill--streak" id="hud-streak-pill" hidden aria-label="Jawaban benar beruntun">
+              <span class="stat-label">Beruntun</span>
+              <span class="stat-val tabular" id="hud-streak-count">0x</span>
+            </div>
+            <div class="stat-pill" aria-label="Poin kecepatan">
+              <span class="stat-label">Poin</span>
+              <span class="stat-val tabular" id="hud-points">0</span>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-pause-quiz" aria-label="Jeda kuis sementara">
+              Jeda
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-rail" aria-hidden="true">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+      </div>
+
+      <article class="panel quiz-stage" id="quiz-stage">
+        <div class="timer-bar-row" id="timer-region">
+          <div class="timer-badge" id="timer-badge" role="status" aria-live="off">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span class="timer-seconds tabular" id="timer-seconds">20 detik</span>
+            <span class="timer-warn-note" id="timer-warn-note" hidden>Segera pilih jawaban</span>
+          </div>
+          <span class="question-topic" id="question-topic"></span>
+        </div>
+
+        <div class="countdown-track" aria-hidden="true">
+          <div class="countdown-fill" id="timer-bar-fill"></div>
+        </div>
+
+        <div id="question-content-wrap">
+          <div id="stimulus-container" class="stimulus-container" hidden></div>
+
+          <h2 id="quiz-question-heading" class="question-prompt"></h2>
+
+          <div class="options-grid" id="options-grid" role="group" aria-label="Pilihan jawaban"></div>
+
+          <p class="kbd-hint" id="kbd-hint">Pintasan papan ketik: tekan huruf A, B, C, atau D (atau angka 1 sampai 4).</p>
+        </div>
+
+        <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite" hidden>
+          <div class="feedback-main">
+            <span class="feedback-icon" id="feedback-icon" aria-hidden="true"></span>
+            <div class="feedback-copy">
+              <p class="feedback-title" id="feedback-title"></p>
+              <p class="feedback-detail" id="feedback-detail"></p>
+            </div>
+          </div>
+          <div class="feedback-controls">
+            <span class="auto-next-text tabular" id="auto-next-text">Lanjut otomatis dalam 2 detik</span>
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-hold-next">Tahan</button>
+            <button type="button" class="btn btn--primary btn--sm" id="btn-next-question">Soal Berikutnya</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Layar 3: Hasil Nilai Akhir & Pembahasan -->
+    <section id="screen-result" class="container screen" aria-labelledby="result-heading" hidden>
+      <div class="result-stack">
+        <section class="panel result-hero" aria-labelledby="result-heading">
+          <div class="result-top">
+            <div class="result-identity">
+              <p class="result-mode-note" id="result-mode-note" hidden>Mode Latihan Soal Belum Tepat</p>
+              <h1 id="result-heading">Hasil Kuis Selesai</h1>
+              <p class="result-student" id="result-student-info"></p>
+              <p class="result-tier" id="result-tier-message"></p>
+            </div>
+
+            <div class="score-display" aria-label="Nilai akhir skala seratus">
+              <span class="score-caption">Nilai Akhir</span>
+              <div class="score-value-row">
+                <span class="score-big tabular" id="result-score-100">0</span>
+                <span class="score-denom">/ 100</span>
+              </div>
+            </div>
+          </div>
+
+          <dl class="result-metrics">
+            <div class="metric-cell">
+              <dt>Jawaban Benar</dt>
+              <dd class="tabular" id="result-correct-ratio">0 / 40</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Salah / Waktu Habis</dt>
+              <dd class="tabular" id="result-wrong-ratio">0 salah, 0 habis</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Poin Kecepatan</dt>
+              <dd class="tabular" id="result-quizizz-points">0 poin</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Beruntun Terbaik</dt>
+              <dd class="tabular" id="result-best-streak">0 soal</dd>
+            </div>
+          </dl>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn--primary" id="btn-retry-all">Ulangi Semua Soal</button>
+            <button type="button" class="btn btn--secondary" id="btn-retry-wrong" hidden>Latih Soal Salah</button>
+            <button type="button" class="btn btn--secondary" id="btn-change-player">Ganti Peserta</button>
+          </div>
+        </section>
+
+        <section class="panel review-panel" aria-labelledby="review-heading">
+          <div class="review-head">
+            <h2 id="review-heading">Pembahasan Jawaban</h2>
+            <div class="filter-tabs" role="tablist" aria-label="Saring daftar jawaban">
+              <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all" id="tab-all">Semua</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="incorrect" id="tab-incorrect">Belum Tepat</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="correct" id="tab-correct">Benar</button>
+            </div>
+          </div>
+
+          <div id="review-empty" class="empty-well" hidden>
+            <p id="review-empty-text"></p>
+          </div>
+
+          <ol class="review-list" id="review-list"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Latihan Soal UTS Bahasa Indonesia Kelas V SD (Kurikulum Merdeka)</p>
+      <p>40 soal pilihan ganda dengan waktu 20 detik per soal.</p>
+    </div>
+  </footer>
+
+  <!-- Dialog Jeda Kuis -->
+  <dialog id="pause-dialog" class="modal-dialog" aria-labelledby="pause-title">
+    <div class="modal-box">
+      <h2 id="pause-title">Kuis Dijeda</h2>
+      <p class="modal-desc" id="pause-desc">Penghitung waktu dihentikan sementara pada sisa <strong class="tabular" id="pause-remaining-text">20 detik</strong>. Soal disembunyikan selama kuis dijeda.</p>
+      <div id="quit-confirm-box" class="quit-confirm" hidden>
+        <p>Jika keluar sekarang, progres jawaban pada sesi ini tidak disimpan. Yakin ingin kembali ke halaman awal?</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn--secondary" id="btn-cancel-quit">Batal</button>
+          <button type="button" class="btn btn--danger" id="btn-confirm-quit">Ya, Keluar ke Awal</button>
+        </div>
+      </div>
+      <div class="modal-actions" id="pause-main-actions">
+        <button type="button" class="btn btn--primary" id="btn-resume-quiz">Lanjutkan Kuis</button>
+        <button type="button" class="btn btn--secondary" id="btn-ask-quit">Keluar ke Awal</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
