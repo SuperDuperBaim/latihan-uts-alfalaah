@@ -2,7 +2,7 @@
 window.QUIZ_DATA = {
   title: "Latihan Soal UTS Bahasa Indonesia",
   subtitle: "Kelas V SD, Kurikulum Merdeka Bab 1 sampai Bab 3",
-  timePerQuestionSec: 20,
+  timePerQuestionSec: 60,
   questions: [
     {
       id: 1,

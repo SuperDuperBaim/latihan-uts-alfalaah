@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Latihan Kuis UTS Bahasa Indonesia Kelas V SD</title>
-  <meta name="description" content="Latihan kuis interaktif UTS Bahasa Indonesia Kelas V SD dengan batas waktu 20 detik per soal, 40 soal pilihan ganda, dan hasil nilai langsung.">
+  <meta name="description" content="Latihan kuis interaktif UTS Bahasa Indonesia Kelas V SD dengan batas waktu 1 menit (60 detik) per soal, 40 soal pilihan ganda, dan hasil nilai langsung.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
       <div class="container">
         <section class="panel noscript-box" aria-label="Pemberitahuan JavaScript">
           <h1>JavaScript perlu diaktifkan</h1>
-          <p>Kuis interaktif ini memerlukan JavaScript agar penghitung waktu 20 detik, pemeriksaan jawaban, dan penghitungan skor dapat berjalan di peramban.</p>
+          <p>Kuis interaktif ini memerlukan JavaScript agar penghitung waktu 1 menit per soal, pemeriksaan jawaban, dan penghitungan skor dapat berjalan di peramban.</p>
         </section>
       </div>
     </noscript>
@@ -72,7 +72,7 @@
             </div>
             <div class="fact-item">
               <dt>Batas Waktu</dt>
-              <dd class="tabular">20 detik / soal</dd>
+              <dd class="tabular">1 menit / soal</dd>
             </div>
             <div class="fact-item">
               <dt>Penilaian</dt>
@@ -192,7 +192,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
-            <span class="timer-seconds tabular" id="timer-seconds">20 detik</span>
+            <span class="timer-seconds tabular" id="timer-seconds">60 detik</span>
             <span class="timer-warn-note" id="timer-warn-note" hidden>Segera pilih jawaban</span>
           </div>
           <span class="question-topic" id="question-topic"></span>
@@ -299,7 +299,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>Latihan Soal UTS Bahasa Indonesia Kelas V SD (Kurikulum Merdeka)</p>
-      <p>40 soal pilihan ganda dengan waktu 20 detik per soal.</p>
+      <p>40 soal pilihan ganda dengan waktu 1 menit per soal.</p>
     </div>
   </footer>
 
@@ -307,7 +307,7 @@
   <dialog id="pause-dialog" class="modal-dialog" aria-labelledby="pause-title">
     <div class="modal-box">
       <h2 id="pause-title">Kuis Dijeda</h2>
-      <p class="modal-desc" id="pause-desc">Penghitung waktu dihentikan sementara pada sisa <strong class="tabular" id="pause-remaining-text">20 detik</strong>. Soal disembunyikan selama kuis dijeda.</p>
+      <p class="modal-desc" id="pause-desc">Penghitung waktu dihentikan sementara pada sisa <strong class="tabular" id="pause-remaining-text">60 detik</strong>. Soal disembunyikan selama kuis dijeda.</p>
       <div id="quit-confirm-box" class="quit-confirm" hidden>
         <p>Jika keluar sekarang, progres jawaban pada sesi ini tidak disimpan. Yakin ingin kembali ke halaman awal?</p>
         <div class="modal-actions">

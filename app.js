@@ -105,10 +105,10 @@
     records: [],
     questionAnswered: false,
     isPaused: false,
-    durationMs: 20000,
-    remainingMs: 20000,
+    durationMs: 60000,
+    remainingMs: 60000,
     lastFrameTs: 0,
-    lastDisplayedSec: 20,
+    lastDisplayedSec: 60,
     warnAnnounced: false,
     rafId: null,
     autoAdvanceRafId: null,
@@ -398,7 +398,7 @@
     stopAllTimers();
     state.mode = mode;
     state.questions = questionList;
-    state.durationMs = (QUIZ.timePerQuestionSec || 20) * 1000;
+    state.durationMs = (QUIZ.timePerQuestionSec || 60) * 1000;
     state.currentIndex = 0;
     state.correctCount = 0;
     state.streak = 0;
@@ -642,7 +642,7 @@
     startQuestionTimer();
   }
 
-  // Question 20-second Timer
+  // Question 60-second (1-minute) Timer
   function startQuestionTimer() {
     state.lastFrameTs = performance.now();
     const step = (now) => {
@@ -661,7 +661,7 @@
         state.lastDisplayedSec = secLeft;
         timerSecondsEl.textContent = `${secLeft} detik`;
 
-        if (secLeft <= 5 && secLeft > 0) {
+        if (secLeft <= 10 && secLeft > 0) {
           timerBadge.classList.add("is-warning");
           timerBarFill.classList.add("is-warning");
           timerWarnNote.hidden = false;
