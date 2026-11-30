@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Latihan Kuis UTS Bahasa Indonesia Kelas V SD</title>
-  <meta name="description" content="Latihan kuis interaktif UTS Bahasa Indonesia Kelas V SD dengan batas waktu 1 menit (60 detik) per soal, 40 soal pilihan ganda, dan hasil nilai langsung.">
+  <title>Latihan Kuis Kelas V SD (Bahasa Indonesia &amp; PJOK)</title>
+  <meta name="description" content="Latihan kuis interaktif Kelas V SD mata pelajaran Bahasa Indonesia dan PJOK dengan batas waktu 1 menit per soal, 40 soal pilihan ganda, dan hasil nilai langsung.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 
   <header class="topbar" id="app-topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#screen-start" id="brand-link" aria-label="Beranda Latihan Kuis Bahasa Indonesia Kelas V">
+      <a class="brand" href="#screen-start" id="brand-link" aria-label="Beranda Latihan Kuis Kelas V SD">
         <span class="brand-mark" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path>
@@ -25,7 +25,7 @@
             <path d="M9 12h4"></path>
           </svg>
         </span>
-        <span class="brand-name">Kuis Bahasa Indonesia V</span>
+        <span class="brand-name">Kuis Kelas V SD</span>
       </a>
 
       <div class="topbar-actions">
@@ -61,22 +61,22 @@
       <div class="start-layout">
         <div class="panel start-panel">
           <div class="start-header">
-            <h1 id="start-heading">Latihan Soal UTS Bahasa Indonesia</h1>
-            <p class="lead">Kelas V SD, Kurikulum Merdeka Bab 1 sampai Bab 3.</p>
+            <h1 id="start-heading">Latihan Kuis Kelas V SD</h1>
+            <p class="lead">Pilih mata pelajaran, isi namamu, lalu kerjakan 40 soal pilihan ganda.</p>
           </div>
 
           <dl class="fact-strip" aria-label="Rincian latihan soal">
             <div class="fact-item">
+              <dt>Mata Pelajaran</dt>
+              <dd id="fact-subject">Bahasa Indonesia</dd>
+            </div>
+            <div class="fact-item">
               <dt>Jumlah Soal</dt>
-              <dd class="tabular">40 butir</dd>
+              <dd class="tabular" id="fact-count">40 butir</dd>
             </div>
             <div class="fact-item">
               <dt>Batas Waktu</dt>
-              <dd class="tabular">1 menit / soal</dd>
-            </div>
-            <div class="fact-item">
-              <dt>Penilaian</dt>
-              <dd class="tabular">Nilai 0 - 100</dd>
+              <dd class="tabular" id="fact-time">1 menit / soal</dd>
             </div>
           </dl>
 
@@ -113,6 +113,28 @@
               >
             </div>
 
+            <fieldset class="subject-fieldset">
+              <legend class="field-label">
+                Pilih Mata Pelajaran <span class="label-req">(Wajib pilih)</span>
+              </legend>
+              <div class="subject-grid" id="subject-grid">
+                <label class="subject-card is-selected" for="subj-indo">
+                  <input type="radio" id="subj-indo" name="subject" value="bahasa_indonesia" checked>
+                  <span class="subject-copy">
+                    <span class="subject-title">Bahasa Indonesia</span>
+                    <span class="subject-meta">40 soal, Bab 1 sampai Bab 3</span>
+                  </span>
+                </label>
+                <label class="subject-card" for="subj-pjok">
+                  <input type="radio" id="subj-pjok" name="subject" value="pjok">
+                  <span class="subject-copy">
+                    <span class="subject-title">PJOK</span>
+                    <span class="subject-meta">40 soal, ASAS Ganjil</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
             <div class="start-actions">
               <button type="submit" class="btn btn--primary btn--lg" id="btn-start-quiz">
                 Mulai Kuis Sekarang
@@ -140,6 +162,7 @@
                 <tr>
                   <th scope="col">Nama Siswa</th>
                   <th scope="col">Kelas</th>
+                  <th scope="col">Mapel</th>
                   <th scope="col">Nilai</th>
                   <th scope="col">Benar</th>
                   <th scope="col">Poin</th>
@@ -298,8 +321,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Latihan Soal UTS Bahasa Indonesia Kelas V SD (Kurikulum Merdeka)</p>
-      <p>40 soal pilihan ganda dengan waktu 1 menit per soal.</p>
+      <p>Latihan Kuis Kelas V SD (Bahasa Indonesia dan PJOK)</p>
+      <p>40 soal pilihan ganda per mata pelajaran dengan waktu 1 menit per soal.</p>
     </div>
   </footer>
 

@@ -6,7 +6,9 @@
   const MAX_HISTORY_ITEMS = 15;
   const AUTO_ADVANCE_MS = 2200;
 
-  const QUIZ = window.QUIZ_DATA;
+  const QUIZ_BANK = window.QUIZ_BANK || {
+    bahasa_indonesia: window.QUIZ_DATA
+  };
 
   // DOM References
   const screens = {
@@ -26,6 +28,10 @@
   const studentClassInput = document.getElementById("student-class");
   const nameFeedback = document.getElementById("name-feedback");
   const shuffleCheckbox = document.getElementById("opt-shuffle");
+  const subjectRadios = Array.from(document.querySelectorAll('input[name="subject"]'));
+  const factSubject = document.getElementById("fact-subject");
+  const factCount = document.getElementById("fact-count");
+  const factTime = document.getElementById("fact-time");
 
   const historyEmpty = document.getElementById("history-empty");
   const historyTableWrap = document.getElementById("history-table-wrap");
@@ -93,6 +99,7 @@
     currentScreen: "start",
     soundEnabled: true,
     audioCtx: null,
+    subjectId: "bahasa_indonesia",
     studentName: "",
     studentClass: "",
     mode: "full", // "full" | "retry-wrong"
@@ -324,6 +331,10 @@
       tdClass.dataset.label = "Kelas";
       tdClass.textContent = entry.studentClass || "-";
 
+      const tdSubject = document.createElement("td");
+      tdSubject.dataset.label = "Mapel";
+      tdSubject.textContent = entry.subjectLabel || "Bahasa Indonesia";
+
       const tdScore = document.createElement("td");
       tdScore.dataset.label = "Nilai";
       tdScore.className = "tabular";
@@ -339,7 +350,7 @@
       tdPoints.className = "tabular";
       tdPoints.textContent = `${entry.points.toLocaleString("id-ID")} poin`;
 
-      tr.append(tdName, tdClass, tdScore, tdCorrect, tdPoints);
+      tr.append(tdName, tdClass, tdSubject, tdScore, tdCorrect, tdPoints);
       historyTbody.appendChild(tr);
     });
   }
@@ -387,9 +398,34 @@
     return true;
   }
 
+  function getCurrentSubject() {
+    return QUIZ_BANK[state.subjectId] || QUIZ_BANK.bahasa_indonesia;
+  }
+
+  function syncSubjectUI() {
+    const subj = getCurrentSubject();
+    subjectRadios.forEach((radio) => {
+      const card = radio.closest(".subject-card");
+      const checked = radio.value === state.subjectId;
+      radio.checked = checked;
+      if (card) {
+        card.classList.toggle("is-selected", checked);
+      }
+    });
+    if (subj) {
+      if (factSubject) factSubject.textContent = subj.label;
+      if (factCount) factCount.textContent = `${subj.questions.length} butir`;
+      if (factTime) {
+        const secs = subj.timePerQuestionSec || 60;
+        factTime.textContent = secs === 60 ? "1 menit / soal" : `${secs} detik / soal`;
+      }
+    }
+  }
+
   // Start Quiz
   function startQuizSession(questionList, mode = "full") {
-    if (!QUIZ || !Array.isArray(QUIZ.questions) || QUIZ.questions.length === 0) {
+    const activeQuiz = getCurrentSubject();
+    if (!activeQuiz || !Array.isArray(questionList) || questionList.length === 0) {
       nameFeedback.textContent = "Data soal gagal dimuat. Muat ulang halaman dan coba lagi.";
       nameFeedback.classList.add("is-error");
       return;
@@ -398,7 +434,7 @@
     stopAllTimers();
     state.mode = mode;
     state.questions = questionList;
-    state.durationMs = (QUIZ.timePerQuestionSec || 60) * 1000;
+    state.durationMs = (activeQuiz.timePerQuestionSec || 60) * 1000;
     state.currentIndex = 0;
     state.correctCount = 0;
     state.streak = 0;
@@ -415,12 +451,13 @@
   }
 
   function updateHud() {
+    const activeQuiz = getCurrentSubject();
     const total = state.questions.length;
     const currentNum = Math.min(state.currentIndex + 1, total);
     hudStudentName.textContent = state.studentClass
       ? `${state.studentName} (${state.studentClass})`
       : state.studentName;
-    hudProgressText.textContent = `Soal ${currentNum} dari ${total}`;
+    hudProgressText.textContent = `${activeQuiz.label} - Soal ${currentNum} dari ${total}`;
     hudCorrectCount.textContent = String(state.correctCount);
     hudPoints.textContent = state.totalPoints.toLocaleString("id-ID");
 
@@ -436,7 +473,7 @@
   }
 
   // Stimulus Rendering (safe DOM construction)
-  function createStimulusImage(imgInfo) {
+  function createStimulusImage(imgInfo, captionText) {
     const figure = document.createElement("figure");
     figure.className = "stimulus-figure";
 
@@ -445,6 +482,7 @@
     img.src = imgInfo.src;
     img.width = imgInfo.width;
     img.height = imgInfo.height;
+    img.style.aspectRatio = `${imgInfo.width} / ${imgInfo.height}`;
     img.alt = imgInfo.alt;
     img.decoding = "async";
 
@@ -459,6 +497,12 @@
     });
 
     figure.append(img, fallback);
+    if (captionText) {
+      const caption = document.createElement("figcaption");
+      caption.className = "stimulus-caption";
+      caption.textContent = captionText;
+      figure.appendChild(caption);
+    }
     return figure;
   }
 
@@ -554,6 +598,8 @@
       stimulusContainer.appendChild(grid);
     } else if (stimulus.type === "table") {
       stimulusContainer.appendChild(createStimulusTable(stimulus.headers, stimulus.rows));
+    } else if (stimulus.type === "image") {
+      stimulusContainer.appendChild(createStimulusImage(stimulus.image, stimulus.caption));
     } else if (stimulus.type === "image_table") {
       const split = document.createElement("div");
       split.className = "stimulus-split";
@@ -864,12 +910,12 @@
   }
 
   // Finish & Results
-  function getTierMessage(score100) {
+  function getTierMessage(score100, subjectLabel) {
     if (score100 >= 90) {
-      return "Luar biasa! Pemahaman materi Bahasa Indonesia kamu sangat baik.";
+      return `Luar biasa! Pemahaman materi ${subjectLabel} kamu sangat baik.`;
     }
     if (score100 >= 75) {
-      return "Bagus sekali! Kamu sudah menguasai sebagian besar materi UTS.";
+      return `Bagus sekali! Kamu sudah menguasai sebagian besar materi ${subjectLabel}.`;
     }
     if (score100 >= 60) {
       return "Cukup baik! Tinjau lagi soal yang belum tepat di bagian pembahasan.";
@@ -881,6 +927,7 @@
     stopAllTimers();
     playSound("finish");
 
+    const activeQuiz = getCurrentSubject();
     const total = state.questions.length;
     const score100 = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
     const wrongCount = state.records.filter((r) => !r.isCorrect && !r.timedOut).length;
@@ -888,10 +935,11 @@
     const missedRecords = state.records.filter((r) => !r.isCorrect);
 
     resultModeNote.hidden = state.mode === "full";
-    resultStudentInfo.textContent = state.studentClass
+    const identityLine = state.studentClass
       ? `${state.studentName} (${state.studentClass})`
       : state.studentName;
-    resultTierMessage.textContent = getTierMessage(score100);
+    resultStudentInfo.textContent = `${identityLine} - ${activeQuiz.label}`;
+    resultTierMessage.textContent = getTierMessage(score100, activeQuiz.label);
     resultScore100.textContent = String(score100);
     resultCorrectRatio.textContent = `${state.correctCount} / ${total}`;
     resultWrongRatio.textContent = `${wrongCount} salah, ${timeoutCount} habis`;
@@ -910,6 +958,8 @@
       items.unshift({
         name: state.studentName,
         studentClass: state.studentClass,
+        subjectId: activeQuiz.id,
+        subjectLabel: activeQuiz.label,
         score100,
         correctCount: state.correctCount,
         totalQuestions: total,
@@ -1086,19 +1136,33 @@
     }
   });
 
+  subjectRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      if (radio.checked) {
+        state.subjectId = radio.value;
+        syncSubjectUI();
+      }
+    });
+  });
+
   startForm.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!validateStudentName()) {
       studentNameInput.focus();
       return;
     }
+    const selectedRadio = subjectRadios.find((r) => r.checked);
+    if (selectedRadio) {
+      state.subjectId = selectedRadio.value;
+    }
+    const activeQuiz = getCurrentSubject();
     state.studentName = studentNameInput.value.trim();
     state.studentClass = studentClassInput.value.trim();
 
     const shouldShuffle = Boolean(shuffleCheckbox && shuffleCheckbox.checked);
     const list = shouldShuffle
-      ? shuffleArray(QUIZ.questions)
-      : QUIZ.questions.slice();
+      ? shuffleArray(activeQuiz.questions)
+      : activeQuiz.questions.slice();
     startQuizSession(list, "full");
   });
 
@@ -1157,10 +1221,11 @@
   btnNextQuestion.addEventListener("click", advanceToNextQuestion);
 
   btnRetryAll.addEventListener("click", () => {
+    const activeQuiz = getCurrentSubject();
     const shouldShuffle = Boolean(shuffleCheckbox && shuffleCheckbox.checked);
     const list = shouldShuffle
-      ? shuffleArray(QUIZ.questions)
-      : QUIZ.questions.slice();
+      ? shuffleArray(activeQuiz.questions)
+      : activeQuiz.questions.slice();
     startQuizSession(list, "full");
   });
 
@@ -1249,6 +1314,7 @@
       state.soundEnabled = false;
     }
     syncSoundUI();
+    syncSubjectUI();
     renderHistory();
   }
 
