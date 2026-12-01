@@ -559,9 +559,75 @@
       const title = document.createElement("p");
       title.className = "stimulus-passage-title";
       title.textContent = stimulus.title;
-      const body = document.createElement("p");
-      body.textContent = stimulus.text;
-      box.append(title, body);
+      box.appendChild(title);
+      if (Array.isArray(stimulus.paragraphs)) {
+        stimulus.paragraphs.forEach((para) => {
+          const p = document.createElement("p");
+          if (typeof para === "string") {
+            p.textContent = para;
+          } else if (para && para.html) {
+            p.innerHTML = para.html;
+          }
+          box.appendChild(p);
+        });
+      } else if (stimulus.text) {
+        const body = document.createElement("p");
+        body.textContent = stimulus.text;
+        box.appendChild(body);
+      }
+      stimulusContainer.appendChild(box);
+    } else if (stimulus.type === "direction_sign") {
+      const box = document.createElement("div");
+      box.className = "stimulus-well";
+      const title = document.createElement("p");
+      title.className = "stimulus-passage-title";
+      title.textContent = stimulus.title;
+      const row = document.createElement("div");
+      row.className = "sign-row";
+      const badge = document.createElement("span");
+      badge.className = "sign-badge";
+      badge.setAttribute("aria-hidden", "true");
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("width", "32");
+      svg.setAttribute("height", "32");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2.5");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      const p1 = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      p1.setAttribute("points", "15 14 20 9 15 4");
+      const p2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p2.setAttribute("d", "M4 20v-7a4 4 0 0 1 4-4h12");
+      svg.append(p1, p2);
+      badge.appendChild(svg);
+      const desc = document.createElement("p");
+      desc.textContent = stimulus.description;
+      row.append(badge, desc);
+      box.append(title, row);
+      stimulusContainer.appendChild(box);
+    } else if (stimulus.type === "map_strip") {
+      const box = document.createElement("div");
+      box.className = "stimulus-well";
+      const title = document.createElement("p");
+      title.className = "stimulus-passage-title";
+      title.textContent = stimulus.title;
+      const strip = document.createElement("div");
+      strip.className = "map-strip";
+      stimulus.places.forEach((place, idx) => {
+        if (idx > 0) {
+          const link = document.createElement("span");
+          link.className = "map-link";
+          link.setAttribute("aria-hidden", "true");
+          strip.appendChild(link);
+        }
+        const node = document.createElement("span");
+        node.className = "map-node";
+        node.textContent = place;
+        strip.appendChild(node);
+      });
+      box.append(title, strip);
       stimulusContainer.appendChild(box);
     } else if (stimulus.type === "list") {
       const box = document.createElement("div");

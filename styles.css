@@ -465,8 +465,14 @@ p {
   border-radius: var(--radius-md);
   background-color: var(--color-paper);
   color: var(--color-ink);
+  cursor: pointer;
   box-shadow: 0 2px 0 0 var(--color-card-edge);
   transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.subject-card:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 @media (hover: hover) {
@@ -481,6 +487,10 @@ p {
   margin-top: var(--space-3xs);
   accent-color: var(--color-accent);
   flex-shrink: 0;
+}
+
+.subject-card input[type="radio"]:focus-visible {
+  outline: none;
 }
 
 .subject-card.is-selected {
@@ -890,6 +900,55 @@ p {
   font-size: var(--text-md);
   margin-bottom: var(--space-xs);
   color: var(--color-ink);
+}
+
+.stimulus-well p + p {
+  margin-top: var(--space-xs);
+}
+
+.sign-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.sign-badge {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.map-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.map-node {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-field-edge);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+.map-link {
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-field-edge);
+  flex-shrink: 0;
 }
 
 .stimulus-list {
@@ -1571,6 +1630,22 @@ p {
 
   .options-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-strip {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  .map-node {
+    width: 100%;
+    text-align: center;
+  }
+
+  .map-link {
+    width: 2px;
+    height: 14px;
   }
 
   .subject-grid {

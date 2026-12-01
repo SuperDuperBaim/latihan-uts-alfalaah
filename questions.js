@@ -1271,6 +1271,1184 @@ window.QUIZ_BANK = {
         answer: "A"
       }
     ]
+  },
+
+  plbj: {
+    id: "plbj",
+    label: "PLBJ",
+    shortDesc: "UTS Budaya Betawi dan Ikon Jakarta",
+    fullTitle: "Latihan Soal UTS PLBJ",
+    subtitle: "Pendidikan Lingkungan dan Budaya Jakarta Kelas V SD",
+    timePerQuestionSec: 60,
+    questions: [
+      {
+        id: 1,
+        topic: "Lagu dan Tari Sirih Kuning",
+        stimulus: null,
+        prompt: "Lagu dan tarian tradisional Sirih Kuning merupakan kesenian rakyat yang berasal dari daerah ....",
+        options: {
+          A: "Jawa Barat",
+          B: "DKI Jakarta (Betawi)",
+          C: "Banten",
+          D: "Jawa Tengah"
+        },
+        answer: "B"
+      },
+      {
+        id: 2,
+        topic: "Lagu dan Tari Sirih Kuning",
+        stimulus: null,
+        prompt: "Salah satu ciri khas utama dari lagu Sirih Kuning ketika dinyanyikan dalam pertunjukan kesenian Betawi adalah ....",
+        options: {
+          A: "bertempo lambat dan bernuansa kesedihan mendalam",
+          B: "syairnya menggunakan bahasa Jawa kuno tanpa iringan musik",
+          C: "berirama riang gembira serta memuat pantun jenaka dan nasihat",
+          D: "hanya boleh dinyanyikan seorang diri oleh penari laki-laki"
+        },
+        answer: "C"
+      },
+      {
+        id: 3,
+        topic: "Lagu dan Tari Sirih Kuning",
+        stimulus: {
+          type: "passage",
+          title: "Ilustrasi Gerak Tari Sirih Kuning",
+          text: "Seorang penari perempuan melangkah maju dengan posisi badan tegak, tangan kanan diangkat setinggi bahu sambil memegang selendang, sedangkan tangan kiri ditekuk lembut di depan pinggang dengan pandangan mata ceria ke arah depan."
+        },
+        prompt: "Perhatikan ilustrasi rangkaian gerak tari tradisional di atas! Gerakan yang ditunjukkan pada deskripsi tersebut merupakan gerakan tari Sirih Kuning pada bagian ....",
+        options: {
+          A: "gerak hormat / sembah pembuka kepada tamu",
+          B: "gerak langkah gembira dan lenggang selendang",
+          C: "gerak duduk bersimpuh menutup pertunjukan",
+          D: "gerak melompat tinggi sambil berputar cepat"
+        },
+        answer: "B"
+      },
+      {
+        id: 4,
+        topic: "Cendera Mata Replika Monas",
+        stimulus: null,
+        prompt: "Nama bangunan ikonik Kota Jakarta yang sering dijadikan inspirasi pembuatan cendera mata khas bagi wisatawan adalah ....",
+        options: {
+          A: "Gedung Sate",
+          B: "Monumen Nasional (Monas)",
+          C: "Candi Borobudur",
+          D: "Jam Gadang"
+        },
+        answer: "B"
+      },
+      {
+        id: 5,
+        topic: "Cendera Mata Replika Monas",
+        stimulus: null,
+        prompt: "Bahan ringan dan mudah dibentuk yang sering digunakan siswa untuk membuat kerajinan cendera mata replika Monas di sekolah adalah ....",
+        options: {
+          A: "besi baja cor dan batu granit",
+          B: "kertas karton tebal, stik es krim, atau plastisin/tanah liat",
+          C: "kaca patri tebal dan aluminium lembaran",
+          D: "daun pisang kering dan kapas basah"
+        },
+        answer: "B"
+      },
+      {
+        id: 6,
+        topic: "Cendera Mata Replika Monas",
+        stimulus: {
+          type: "passage",
+          title: "Struktur Bagian Utama Replika Monas (Dari Atas ke Bawah)",
+          text: "[1] Lidah Api Kemerdekaan (berwarna emas) -> [2] Pelataran Puncak -> [3] Tugu / Badan Menara Menjulang -> [4] Pelataran Cawan (bagian bawah yang melebar)."
+        },
+        prompt: "Perhatikan urutan bagian-bagian bangunan Monas di atas! Bagian utama bangunan Monas yang melambangkan semangat perjuangan rakyat Indonesia yang tidak pernah padam ditunjukkan pada nomor ....",
+        options: {
+          A: "[1] Lidah Api Kemerdekaan",
+          B: "[2] Pelataran Puncak",
+          C: "[3] Badan Menara",
+          D: "[4] Pelataran Cawan"
+        },
+        answer: "A"
+      },
+      {
+        id: 7,
+        topic: "Kesenian Gambang Kromong",
+        stimulus: null,
+        prompt: "Nama alat musik tradisional berpencu (berbentuk seperti bonang kecil) yang menjadi salah satu ciri khas utama dalam orkes Gambang Kromong adalah ....",
+        options: {
+          A: "Angklung",
+          B: "Kromong",
+          C: "Sasando",
+          D: "Tifa"
+        },
+        answer: "B"
+      },
+      {
+        id: 8,
+        topic: "Kesenian Gambang Kromong",
+        stimulus: null,
+        prompt: "Pengertian kesenian Gambang Kromong sebagai musik tradisional Betawi yang tepat adalah ....",
+        options: {
+          A: "kesenian musik tradisional Betawi yang memadukan unsur alat musik gamelan Nusantara dengan alat musik gesek Tionghoa",
+          B: "seni bela diri tangan kosong khas masyarakat pesisir Jakarta",
+          C: "pertunjukan wayang kulit semalam suntuk berbahasa Jawa",
+          D: "paduan suara musik modern yang menggunakan gitar listrik dan drum"
+        },
+        answer: "A"
+      },
+      {
+        id: 9,
+        topic: "Kuliner Khas Betawi (Bir Pletok)",
+        stimulus: null,
+        prompt: "Minuman tradisional menyegarkan dan menghangatkan tubuh yang bernama Bir Pletok berasal dari daerah ....",
+        options: {
+          A: "Yogyakarta",
+          B: "Betawi (DKI Jakarta)",
+          C: "Makassar",
+          D: "Palembang"
+        },
+        answer: "B"
+      },
+      {
+        id: 10,
+        topic: "Kuliner Khas Betawi (Bir Pletok)",
+        stimulus: null,
+        prompt: "Bahan utama yang memberikan rasa pedas hangat sekaligus aroma khas pada pembuatan Bir Pletok adalah ....",
+        options: {
+          A: "jahe, serai, dan daun pandan",
+          B: "cokelat bubuk dan susu kental manis",
+          C: "buah alpukat dan sirup melon",
+          D: "daun teh hijau dan perasan jeruk nipis"
+        },
+        answer: "A"
+      },
+      {
+        id: 11,
+        topic: "Asal-Usul Nama Tugu di Jakarta",
+        stimulus: null,
+        prompt: "Monumen bersejarah dan terkenal yang berdiri tegak di pusat Lapangan Merdeka, Jakarta Pusat, serta menjadi kebanggaan warga Indonesia adalah ....",
+        options: {
+          A: "Tugu Pahlawan",
+          B: "Monumen Nasional (Monas)",
+          C: "Tugu Muda",
+          D: "Tugu Khatulistiwa"
+        },
+        answer: "B"
+      },
+      {
+        id: 12,
+        topic: "Asal-Usul Nama Tugu di Jakarta",
+        stimulus: null,
+        prompt: "Kata Monas yang menjadi nama tugu paling terkenal di Jakarta merupakan singkatan dari ....",
+        options: {
+          A: "Monumen Nusantara",
+          B: "Monumen Nasional",
+          C: "Monumen Anak Sehat",
+          D: "Monumen Negara Sejahtera"
+        },
+        answer: "B"
+      },
+      {
+        id: 13,
+        topic: "Asal-Usul Nama Tugu di Jakarta",
+        stimulus: null,
+        prompt: "Bagian paling atas atau puncak tugu Monumen Nasional (Monas) berbentuk ....",
+        options: {
+          A: "bintang bersudut lima berwarna perak",
+          B: "lidah api yang menyala berlapis lembaran emas",
+          C: "bola dunia berputar berwarna biru",
+          D: "burung garuda membentangkan sayap"
+        },
+        answer: "B"
+      },
+      {
+        id: 14,
+        topic: "Permainan Asli Betawi (Bentengan)",
+        stimulus: null,
+        prompt: "Permainan tradisional Betawi Bentengan merupakan permainan kelompok yang dimainkan dengan cara ....",
+        options: {
+          A: "dua regu saling menjaga tiang/pohon sebagai markas (benteng) dan berusaha menyentuh benteng lawan maupun menawan anggota lawan",
+          B: "melompati karet gelang yang direntangkan dari mata kaki hingga kepala",
+          C: "melempar batu pipih ke dalam kotak-kotak gambar di atas tanah",
+          D: "mencungkil potongan kayu kecil menggunakan tongkat kayu pemukul"
+        },
+        answer: "A"
+      },
+      {
+        id: 15,
+        topic: "Permainan Asli Betawi (Bentengan)",
+        stimulus: null,
+        prompt: "Sikap baik yang harus diterapkan setiap pemain saat bermain Bentengan bersama teman-teman adalah ....",
+        options: {
+          A: "mendorong lawan dengan keras agar tidak bisa berlari mengejar",
+          B: "bermain jujur, sportif, adil, dan bekerja sama dengan anggota satu regu",
+          C: "marah dan membantah keputusan teman ketika tersentuh oleh lawan",
+          D: "menyembunyikan tiang benteng agar regu lawan tidak menemukannya"
+        },
+        answer: "B"
+      },
+      {
+        id: 16,
+        topic: "Cendera Mata Replika Monas",
+        stimulus: null,
+        prompt: "Pasangan bahan dan alat yang paling sesuai untuk membuat cendera mata replika Monas berbahan karton adalah ....",
+        options: {
+          A: "karton duplex, lem kertas/lem tembak, gunting, dan cat warna emas serta putih",
+          B: "gergaji mesin, palu besi, paku beton, dan semen putih",
+          C: "kain flanel, jarum jahit, benang wol, dan mesin obras",
+          D: "tanah liat basah, tungku pembakaran keramik, dan cangkul"
+        },
+        answer: "A"
+      },
+      {
+        id: 17,
+        topic: "Kesenian Gambang Kromong",
+        stimulus: null,
+        prompt: "Kelompok alat musik berikut ini yang seluruhnya termasuk dalam ansambel Gambang Kromong adalah ....",
+        options: {
+          A: "gambang, kromong, tehian, kongahyan, dan sukong",
+          B: "kolintang, talempong, saluang, dan gamelan bali",
+          C: "biola, saksofon, pianika, dan harmonika",
+          D: "kecapi, suling bambu, calung, dan dogdog lojor"
+        },
+        answer: "A"
+      },
+      {
+        id: 18,
+        topic: "Kuliner Khas Betawi (Bir Pletok)",
+        stimulus: null,
+        prompt: "Kombinasi rempah-rempah berikut ini yang digunakan dalam pembuatan Bir Pletok untuk menghasilkan warna merah alami dan aroma harum adalah ....",
+        options: {
+          A: "kayu secang, kayu manis, cengkeh, dan kapulaga",
+          B: "kunyit, lengkuas, kencur, dan asam jawa",
+          C: "bawang putih, merica bubuk, ketumbar, dan kemiri",
+          D: "daun salam, daun jeruk, terasi, dan cabai merah"
+        },
+        answer: "A"
+      },
+      {
+        id: 19,
+        topic: "Asal-Usul Nama Tugu di Jakarta",
+        stimulus: null,
+        prompt: "Berikut ini yang merupakan pasangan nama-nama tugu bersejarah yang terletak di wilayah DKI Jakarta adalah ....",
+        options: {
+          A: "Tugu Proklamasi, Tugu Tani, dan Tugu Selamat Datang",
+          B: "Tugu Jogja, Tugu Pahlawan, dan Tugu Kujang",
+          C: "Tugu Bambu Runcing, Tugu Digulis, dan Tugu Zapin",
+          D: "Tugu Perdamaian, Tugu Adipura, dan Tugu Siger"
+        },
+        answer: "A"
+      },
+      {
+        id: 20,
+        topic: "Permainan Asli Betawi (Bentengan)",
+        stimulus: null,
+        prompt: "Persiapan penting yang harus dilakukan sebelum memulai permainan tradisional Bentengan adalah ....",
+        options: {
+          A: "menyiapkan lapangan yang aman, menentukan dua tiang/pohon sebagai benteng, membagi dua regu seimbang, dan melakukan hompimpa",
+          B: "menggali lubang memanjang di tanah dan menyiapkan dua batang kayu bambu",
+          C: "menyiapkan papan catur, pion kayu, dan jam pengatur waktu",
+          D: "menggambar garis kotak berjumlah delapan petak menggunakan kapur tulis"
+        },
+        answer: "A"
+      },
+      {
+        id: 21,
+        topic: "Lagu dan Tari Sirih Kuning",
+        stimulus: null,
+        prompt: "Pernyataan yang benar mengenai karakteristik lagu dan tari Sirih Kuning adalah ....",
+        options: {
+          A: "Tari Sirih Kuning dikembangkan dari tari Cokek dengan iringan musik Gambang Kromong",
+          B: "Tari Sirih Kuning hanya boleh dipentaskan pada upacara pemakaman adat",
+          C: "Penari Sirih Kuning tidak menggunakan properti selendang maupun hiasan kepala",
+          D: "Lagu Sirih Kuning tidak memiliki lirik berbalas pantun di dalamnya"
+        },
+        answer: "A"
+      },
+      {
+        id: 22,
+        topic: "Cendera Mata Replika Monas",
+        stimulus: null,
+        prompt: "Pernyataan berikut yang benar mengenai proses pembuatan cendera mata replika Monas adalah ....",
+        options: {
+          A: "Bagian puncak lidah api dibuat terlebih dahulu sebelum membuat bagian dasar tugu",
+          B: "Pembuatan pola dan pengukuran tiap sisi bagian tugu diperlukan agar bentuk replika simetris dan kokoh berdiri",
+          C: "Replika Monas tidak perlu diberi warna karena bentuk aslinya transparan",
+          D: "Lem dioleskan ke seluruh permukaan luar tugu setelah cat mengering"
+        },
+        answer: "B"
+      },
+      {
+        id: 23,
+        topic: "Kesenian Gambang Kromong",
+        stimulus: null,
+        prompt: "Pernyataan berikut yang benar mengenai ciri-ciri pertunjukan Gambang Kromong adalah ....",
+        options: {
+          A: "Alat musik gambang dimainkan dengan cara ditiup menggunakan mulut",
+          B: "Pertunjukan Gambang Kromong sering mengiringi pertunjukan Lenong Betawi maupun tari Cokek dengan suasana meriah",
+          C: "Seluruh pemain Gambang Kromong wajib mengenakan pakaian adat luar negeri",
+          D: "Alat musik tehian, kongahyan, dan sukong dimainkan dengan cara dipukul"
+        },
+        answer: "B"
+      },
+      {
+        id: 24,
+        topic: "Kuliner Khas Betawi (Bir Pletok)",
+        stimulus: null,
+        prompt: "Pernyataan berikut yang benar mengenai Bir Pletok sebagai minuman tradisional khas Betawi adalah ....",
+        options: {
+          A: "Bir Pletok mengandung alkohol tinggi sehingga tidak boleh diminum anak-anak",
+          B: "Meskipun bernama \"bir\", Bir Pletok terbuat dari rebusan rempah alami yang halal, menyehatkan, dan sama sekali tidak mengandung alkohol",
+          C: "Bir Pletok hanya boleh disajikan dalam keadaan dingin dengan es batu",
+          D: "Warna merah pada Bir Pletok berasal dari pewarna buatan pabrik"
+        },
+        answer: "B"
+      },
+      {
+        id: 25,
+        topic: "Permainan Asli Betawi (Bentengan)",
+        stimulus: null,
+        prompt: "Pernyataan berikut yang benar mengenai permainan Bentengan sebagai salah satu permainan tradisional Betawi adalah ....",
+        options: {
+          A: "Permainan Bentengan melatih kecepatan berlari, kelincahan, strategi, serta kekompakan tim",
+          B: "Permainan Bentengan hanya dapat dimainkan oleh satu orang di dalam ruangan sempit",
+          C: "Pemain yang sudah tertangkap lawan boleh langsung pulang tanpa diselamatkan teman",
+          D: "Permainan Bentengan menggunakan bola sepak sebagai alat utama untuk mencetak gol"
+        },
+        answer: "A"
+      },
+      {
+        id: 26,
+        topic: "Lagu dan Tari Sirih Kuning",
+        stimulus: null,
+        prompt: "Salah satu unsur utama yang wajib ada dalam pertunjukan tari Sirih Kuning agar gerakan tampak indah dan serasi adalah ....",
+        options: {
+          A: "wiraga (gerak tubuh yang luwes dan lincah) serta iringan musik",
+          B: "panggung bertingkat tiga dengan lampu sorot laser modern",
+          C: "senjata tradisional berupa golok dan perisai kayu",
+          D: "dialog drama panjang tanpa ada gerakan menari sama sekali"
+        },
+        answer: "A"
+      },
+      {
+        id: 27,
+        topic: "Lagu dan Tari Sirih Kuning",
+        stimulus: null,
+        prompt: "Pertunjukan lagu dan tari Sirih Kuning sering ditampilkan saat menyambut tamu kehormatan atau acara pernikahan adat Betawi. Makna positif yang terkandung dalam pertunjukan tersebut adalah ....",
+        options: {
+          A: "menunjukkan kemewahan harta tuan rumah kepada para tamu",
+          B: "ungkapan rasa syukur, keramahan, dan penghormatan dalam menyambut tamu",
+          C: "ajakan untuk bersaing menjadi penari terbaik di lingkungan kampung",
+          D: "peringatan agar tamu tidak berlama-lama berada di acara pesta"
+        },
+        answer: "B"
+      },
+      {
+        id: 28,
+        topic: "Cendera Mata Replika Monas",
+        stimulus: null,
+        prompt: "Setelah membuat pola bagian cawan, badan tugu, dan lidah api pada kertas karton, tahapan selanjutnya dalam membuat replika Monas adalah ....",
+        options: {
+          A: "langsung membungkus kertas pola ke dalam kotak hadiah",
+          B: "menggunting pola dengan rapi lalu merangkai serta merekatkan setiap bagian",
+          C: "merendam kertas pola di dalam air agar mudah dilipat",
+          D: "membuang bagian pelataran cawan karena dianggap tidak penting"
+        },
+        answer: "B"
+      },
+      {
+        id: 29,
+        topic: "Cendera Mata Replika Monas",
+        stimulus: null,
+        prompt: "Saat membuat replika Monas dari kardus bekas, Raka mendapati bagian tugu menara mudah miring dan roboh karena bagian alas cawan terlalu ringan. Solusi kreatif yang tepat untuk mengatasi masalah tersebut adalah ....",
+        options: {
+          A: "memotong tugu menara menjadi sangat pendek hingga rata dengan alas",
+          B: "melapisi bagian dalam alas cawan dengan karton tambahan yang lebih tebal sebagai pemberat dan penyangga",
+          C: "melepas bagian lidah api di puncak agar menara tidak terlihat",
+          D: "mengecat seluruh permukaan kardus dengan cat air berulang kali hingga basah"
+        },
+        answer: "B"
+      },
+      {
+        id: 30,
+        topic: "Kesenian Gambang Kromong",
+        stimulus: null,
+        prompt: "Salah satu fungsi utama pertunjukan kesenian Gambang Kromong bagi masyarakat Betawi adalah ....",
+        options: {
+          A: "sebagai sarana hiburan rakyat dalam hajatan pernikahan, khitanan, serta pelestarian budaya daerah",
+          B: "sebagai tanda peringatan bahaya bencana alam di laut",
+          C: "sebagai alat komunikasi rahasia antarkampung pada malam hari",
+          D: "sebagai pengganti kegiatan belajar mengajar di sekolah"
+        },
+        answer: "A"
+      },
+      {
+        id: 31,
+        topic: "Kesenian Gambang Kromong",
+        stimulus: null,
+        prompt: "Generasi muda perlu ikut melestarikan kesenian tradisional Gambang Kromong agar ....",
+        options: {
+          A: "kesenian modern dari luar negeri tidak boleh masuk ke Indonesia",
+          B: "warisan budaya asli Jakarta tidak punah dan tetap dikenal oleh generasi mendatang",
+          C: "semua jenis alat musik modern digantikan oleh alat musik tradisional",
+          D: "masyarakat hanya mendengarkan satu jenis lagu daerah saja"
+        },
+        answer: "B"
+      },
+      {
+        id: 32,
+        topic: "Kuliner Khas Betawi (Bir Pletok)",
+        stimulus: null,
+        prompt: "Serutan kayu yang direbus bersama jahe dan rempah lainnya untuk menghasilkan warna merah kemerahan yang khas pada Bir Pletok adalah ....",
+        options: {
+          A: "kayu jati",
+          B: "kayu secang",
+          C: "kayu mahoni",
+          D: "kayu cendana"
+        },
+        answer: "B"
+      },
+      {
+        id: 33,
+        topic: "Kuliner Khas Betawi (Bir Pletok)",
+        stimulus: null,
+        prompt: "Untuk memberikan rasa manis alami pada minuman tradisional Bir Pletok, bahan pemanis yang biasa ditambahkan saat merebus rempah adalah ....",
+        options: {
+          A: "garam dapur dan kecap manis",
+          B: "gula pasir atau gula merah (gula aren)",
+          C: "madu hutan dan saus tomat",
+          D: "cuka makan dan air kelapa"
+        },
+        answer: "B"
+      },
+      {
+        id: 34,
+        topic: "Asal-Usul Nama Tugu di Jakarta (24b)",
+        stimulus: null,
+        prompt: "Pernyataan berikut yang benar mengenai Monumen Nasional (Monas) sebagai ikon terkenal Kota Jakarta adalah ....",
+        options: {
+          A: "Monas dibangun untuk mengenang dan melestarikan semangat perjuangan bangsa Indonesia dalam merebut kemerdekaan",
+          B: "Monas terletak di wilayah Kabupaten Bogor, Jawa Barat",
+          C: "Pengunjung dilarang keras masuk ke area museum di bagian dasar Monas",
+          D: "Tinggi tugu Monas hanya mencapai lima meter dari permukaan tanah"
+        },
+        answer: "A"
+      },
+      {
+        id: 35,
+        topic: "Permainan Asli Betawi (Bentengan)",
+        stimulus: null,
+        prompt: "Dalam permainan Bentengan, seorang anggota regu dapat menyelamatkan teman satu regunya yang sedang menjadi tawanan di area lawan dengan cara ....",
+        options: {
+          A: "berteriak memanggil nama teman dari kejauhan",
+          B: "berlari menyentuh tangan atau bagian tubuh teman yang ditawan tanpa tersentuh penjaga lawan",
+          C: "melemparkan sepatu ke arah benteng regu lawan",
+          D: "menunggu hingga waktu istirahat sekolah berakhir"
+        },
+        answer: "B"
+      },
+      {
+        id: 36,
+        topic: "Lagu dan Tari Sirih Kuning",
+        stimulus: null,
+        prompt: "Saat tampil menyanyikan dan menarikan Sirih Kuning di depan kelas, sikap percaya diri dan keberanian sangat diperlukan karena ....",
+        options: {
+          A: "membantu penari terburu-buru menyelesaikan tarian agar cepat duduk kembali",
+          B: "membantu penari menampilkan ekspresi ceria, gerakan mantap, dan suara lantang sehingga pesan lagu tersampaikan dengan baik",
+          C: "mengurangi kerja sama antarteman dalam satu kelompok tari",
+          D: "membuat penonton merasa takut untuk memberikan tepuk tangan"
+        },
+        answer: "B"
+      },
+      {
+        id: 37,
+        topic: "Cendera Mata Replika Monas",
+        stimulus: null,
+        prompt: "Hubungan antara sikap kreativitas, ketekunan, dan kemandirian dalam menghasilkan karya cendera mata replika Monas yang baik adalah ....",
+        options: {
+          A: "kemandirian membuat siswa meminta orang tua mengerjakan seluruh tugas di rumah",
+          B: "kreativitas melahirkan ide hiasan menarik, ketekunan menjaga kerapian saat merangkai bagian sulit, dan kemandirian melatih tanggung jawab menyelesaikan karya sendiri",
+          C: "ketekunan hanya diperlukan saat membeli bahan di toko alat tulis",
+          D: "kreativitas membuat siswa meniru persis karya teman tanpa usaha sendiri"
+        },
+        answer: "B"
+      },
+      {
+        id: 38,
+        topic: "Kesenian Gambang Kromong",
+        stimulus: null,
+        prompt: "Ketika diminta menceritakan kembali pengalaman menyaksikan pertunjukan Gambang Kromong di depan kelas, sikap jujur dan bertanggung jawab ditunjukkan dengan cara ....",
+        options: {
+          A: "mengarang cerita yang dilebih-lebihkan agar mendapat nilai tertinggi",
+          B: "menyampaikan isi pengamatan sesuai kenyataan yang dilihat serta menyelesaikan tugas bercerita hingga selesai dengan sungguh-sungguh",
+          C: "menyalin seluruh catatan milik teman sebangku tanpa membacanya",
+          D: "menolak maju ke depan kelas dengan alasan lupa membawa buku"
+        },
+        answer: "B"
+      },
+      {
+        id: 39,
+        topic: "Asal-Usul Nama Tugu di Jakarta",
+        stimulus: null,
+        prompt: "Pengertian Monumen Nasional (Monas) secara lengkap sebagai bangunan bersejarah di Jakarta adalah ....",
+        options: {
+          A: "pusat perbelanjaan modern yang dibangun pada masa penjajahan Belanda",
+          B: "monumen peringatan setinggi 132 meter di Jakarta Pusat yang didirikan untuk mengenang perlawanan dan perjuangan rakyat Indonesia merebut kemerdekaan",
+          C: "gedung pertunjukan kesenian tradisional yang terbuat seluruhnya dari kayu jati",
+          D: "stasiun kereta api terbesar yang menghubungkan seluruh pulau di Indonesia"
+        },
+        answer: "B"
+      },
+      {
+        id: 40,
+        topic: "Permainan Asli Betawi (Bentengan)",
+        stimulus: null,
+        prompt: "Berdasarkan aturan permainannya, Bentengan dapat dijelaskan sebagai permainan tradisional masyarakat Betawi yang ....",
+        options: {
+          A: "mengutamakan ketangkasan berlari, kerja sama kelompok, dan kejujuran dalam mempertahankan markas masing-masing regu",
+          B: "dimainkan dengan cara memukul bola kasti sejauh mungkin ke luar lapangan",
+          C: "dilakukan sambil duduk melingkar menyanyikan lagu daerah tanpa berpindah tempat",
+          D: "mengandalkan kekuatan tarik-menarik menggunakan seutas tambang besar"
+        },
+        answer: "A"
+      }
+    ]
+  },
+
+  bahasa_inggris: {
+    id: "bahasa_inggris",
+    label: "Bahasa Inggris",
+    shortDesc: "UTS Semester Ganjil Kelas V",
+    fullTitle: "Latihan Soal UTS Bahasa Inggris",
+    subtitle: "Bahasa Inggris Kelas V SD, Semester Ganjil",
+    timePerQuestionSec: 60,
+    questions: [
+      {
+        id: 1,
+        topic: "Fruits and Clues",
+        stimulus: {
+          type: "quote",
+          html: "<em>It has green or yellowish skin, sweet yellow-orange flesh, and one big flat seed inside.</em>"
+        },
+        prompt: "Look at the clues above! What fruit is it?",
+        options: {
+          A: "Watermelon",
+          B: "Mango",
+          C: "Grape",
+          D: "Strawberry"
+        },
+        answer: "B"
+      },
+      {
+        id: 2,
+        topic: "Vegetables Vocabulary",
+        stimulus: null,
+        prompt: "Which group of words below belongs to vegetables?",
+        options: {
+          A: "Apple, banana, and papaya",
+          B: "Carrot, cabbage, and broccoli",
+          C: "Milk, cheese, and butter",
+          D: "Spoon, fork, and plate"
+        },
+        answer: "B"
+      },
+      {
+        id: 3,
+        topic: "Supermarket Sections",
+        stimulus: null,
+        prompt: "Mother wants to buy fresh white bread and croissants at the supermarket. She should go to the ....",
+        options: {
+          A: "bakery section",
+          B: "seafood section",
+          C: "stationery section",
+          D: "electronics section"
+        },
+        answer: "A"
+      },
+      {
+        id: 4,
+        topic: "Vegetables Vocabulary",
+        stimulus: null,
+        prompt: "Popeye likes eating bayam to make his body strong. The English word for bayam is ....",
+        options: {
+          A: "cucumber",
+          B: "spinach",
+          C: "eggplant",
+          D: "potato"
+        },
+        answer: "B"
+      },
+      {
+        id: 5,
+        topic: "Antonyms",
+        stimulus: {
+          type: "quote",
+          html: "The bag costs Rp 500.000,00. It is very <strong>expensive</strong>."
+        },
+        prompt: "Read the sentence above! The antonym (opposite) of the word expensive is ....",
+        options: {
+          A: "heavy",
+          B: "cheap",
+          C: "large",
+          D: "sweet"
+        },
+        answer: "B"
+      },
+      {
+        id: 6,
+        topic: "Fruits and Colors",
+        stimulus: null,
+        prompt: "Which of the following fruits usually has a bright red color?",
+        options: {
+          A: "Banana",
+          B: "Avocado",
+          C: "Strawberry",
+          D: "Pineapple"
+        },
+        answer: "C"
+      },
+      {
+        id: 7,
+        topic: "Prices in English",
+        stimulus: {
+          type: "quote",
+          html: "A kilogram of oranges costs <strong>Rp 25.000,00</strong>."
+        },
+        prompt: "Look at the price above! In English, we say ....",
+        options: {
+          A: "twenty-five hundred rupiahs",
+          B: "twenty-five thousand rupiahs",
+          C: "two thousand five hundred rupiahs",
+          D: "fifty-two thousand rupiahs"
+        },
+        answer: "B"
+      },
+      {
+        id: 8,
+        topic: "Supermarket Sections",
+        stimulus: null,
+        prompt: "Where can we buy fresh milk, yogurt, and cheese in a supermarket?",
+        options: {
+          A: "Dairy section",
+          B: "Meat and poultry section",
+          C: "Toy section",
+          D: "Bookstore section"
+        },
+        answer: "A"
+      },
+      {
+        id: 9,
+        topic: "Asking Prices",
+        stimulus: null,
+        prompt: "Rina wants to know the price of a watermelon at the fruit stall. What should she say to the seller?",
+        options: {
+          A: "\"Where do you live, Sir?\"",
+          B: "\"How much is this watermelon?\"",
+          C: "\"What time is it now?\"",
+          D: "\"How many brothers do you have?\""
+        },
+        answer: "B"
+      },
+      {
+        id: 10,
+        topic: "Kitchen Utensils",
+        stimulus: null,
+        prompt: "Mother needs a sharp kitchen tool to cut carrots and onions into small pieces. She uses a ....",
+        options: {
+          A: "spoon",
+          B: "knife",
+          C: "glass",
+          D: "ladle"
+        },
+        answer: "B"
+      },
+      {
+        id: 11,
+        topic: "Kitchen Utensils",
+        stimulus: null,
+        prompt: "Which kitchen utensil is used to fry an egg on the stove?",
+        options: {
+          A: "Frying pan",
+          B: "Teapot",
+          C: "Rice bowl",
+          D: "Grater"
+        },
+        answer: "A"
+      },
+      {
+        id: 12,
+        topic: "Prepositions of Place",
+        stimulus: {
+          type: "quote",
+          html: "\"The cat is sleeping <strong><u>under</u></strong> the wooden table.\""
+        },
+        prompt: "Read the sentence above! Where is the cat?",
+        options: {
+          A: "Di atas meja kayu",
+          B: "Di bawah meja kayu",
+          C: "Di samping meja kayu",
+          D: "Di belakang meja kayu"
+        },
+        answer: "B"
+      },
+      {
+        id: 13,
+        topic: "Procedure Text (Fruit Salad)",
+        stimulus: {
+          type: "passage",
+          title: "How to Make Fresh Fruit Salad",
+          paragraphs: [
+            { html: "<strong>Ingredients:</strong> 2 bananas, 1 apple, 2 oranges, 10 grapes, 3 tablespoons of mayonnaise, 2 tablespoons of sweetened condensed milk, and grated cheese." },
+            { html: "<strong>Steps:</strong><br>First, wash the apple and grapes cleanly.<br>Second, peel the bananas and oranges.<br>Third, cut all the fruits into small bite-sized pieces and put them into a bowl.<br>Next, pour the mayonnaise and sweetened condensed milk over the fruits, then mix them well.<br>Finally, sprinkle the grated cheese on top and serve the fruit salad cold." }
+          ]
+        },
+        prompt: "Based on the recipe above, how many bananas do we need to make the fruit salad?",
+        options: {
+          A: "One banana",
+          B: "Two bananas",
+          C: "Three bananas",
+          D: "Ten bananas"
+        },
+        answer: "B"
+      },
+      {
+        id: 14,
+        topic: "Procedure Text (Fruit Salad)",
+        stimulus: {
+          type: "passage",
+          title: "How to Make Fresh Fruit Salad",
+          paragraphs: [
+            { html: "<strong>Ingredients:</strong> 2 bananas, 1 apple, 2 oranges, 10 grapes, 3 tablespoons of mayonnaise, 2 tablespoons of sweetened condensed milk, and grated cheese." },
+            { html: "<strong>Steps:</strong><br>First, wash the apple and grapes cleanly.<br>Second, peel the bananas and oranges.<br>Third, cut all the fruits into small bite-sized pieces and put them into a bowl.<br>Next, pour the mayonnaise and sweetened condensed milk over the fruits, then mix them well.<br>Finally, sprinkle the grated cheese on top and serve the fruit salad cold." }
+          ]
+        },
+        prompt: "Which of the following is one of the ingredients used in the fruit salad recipe?",
+        options: {
+          A: "Soy sauce",
+          B: "Chili powder",
+          C: "Grated cheese",
+          D: "Cooking oil"
+        },
+        answer: "C"
+      },
+      {
+        id: 15,
+        topic: "Procedure Text (Fruit Salad)",
+        stimulus: {
+          type: "passage",
+          title: "How to Make Fresh Fruit Salad",
+          paragraphs: [
+            { html: "<strong>Ingredients:</strong> 2 bananas, 1 apple, 2 oranges, 10 grapes, 3 tablespoons of mayonnaise, 2 tablespoons of sweetened condensed milk, and grated cheese." },
+            { html: "<strong>Steps:</strong><br>First, wash the apple and grapes cleanly.<br>Second, peel the bananas and oranges.<br>Third, cut all the fruits into small bite-sized pieces and put them into a bowl.<br>Next, pour the mayonnaise and sweetened condensed milk over the fruits, then mix them well.<br>Finally, sprinkle the grated cheese on top and serve the fruit salad cold." }
+          ]
+        },
+        prompt: "What is the first step in making fresh fruit salad according to the text?",
+        options: {
+          A: "Sprinkle the grated cheese on top",
+          B: "Wash the apple and grapes cleanly",
+          C: "Mix the mayonnaise and condensed milk",
+          D: "Put the fruits into the refrigerator"
+        },
+        answer: "B"
+      },
+      {
+        id: 16,
+        topic: "Procedure Text (Fruit Salad)",
+        stimulus: {
+          type: "passage",
+          title: "How to Make Fresh Fruit Salad",
+          paragraphs: [
+            { html: "<strong>Ingredients:</strong> 2 bananas, 1 apple, 2 oranges, 10 grapes, 3 tablespoons of mayonnaise, 2 tablespoons of sweetened condensed milk, and grated cheese." },
+            { html: "<strong>Steps:</strong><br>First, wash the apple and grapes cleanly.<br>Second, peel the bananas and oranges.<br>Third, cut all the fruits into small bite-sized pieces and put them into a bowl.<br>Next, pour the mayonnaise and sweetened condensed milk over the fruits, then mix them well.<br>Finally, sprinkle the grated cheese on top and serve the fruit salad cold." }
+          ]
+        },
+        prompt: "What should we do right after peeling the bananas and oranges?",
+        options: {
+          A: "Cut all the fruits into small bite-sized pieces",
+          B: "Wash the grapes with hot water",
+          C: "Throw away the apple into the bin",
+          D: "Fry the bananas in a frying pan"
+        },
+        answer: "A"
+      },
+      {
+        id: 17,
+        topic: "Procedure Text (Fruit Salad)",
+        stimulus: {
+          type: "passage",
+          title: "How to Make Fresh Fruit Salad",
+          paragraphs: [
+            { html: "<strong>Ingredients:</strong> 2 bananas, 1 apple, 2 oranges, 10 grapes, 3 tablespoons of mayonnaise, 2 tablespoons of sweetened condensed milk, and grated cheese." },
+            { html: "<strong>Steps:</strong><br>First, wash the apple and grapes cleanly.<br>Second, peel the bananas and oranges.<br>Third, cut all the fruits into small bite-sized pieces and put them into a bowl.<br>Next, pour the mayonnaise and sweetened condensed milk over the fruits, then mix them well.<br>Finally, sprinkle the grated cheese on top and serve the fruit salad cold." }
+          ]
+        },
+        prompt: "What is the last step in making the fruit salad?",
+        options: {
+          A: "Peel the oranges carefully",
+          B: "Sprinkle the grated cheese on top and serve it cold",
+          C: "Buy the fruits at the market",
+          D: "Wash the bowl and spoon"
+        },
+        answer: "B"
+      },
+      {
+        id: 18,
+        topic: "Food Ingredients vs Utensils",
+        stimulus: {
+          type: "list",
+          items: [
+            "(1) Sugar",
+            "(2) Knife",
+            "(3) Salt",
+            "(4) Bowl"
+          ]
+        },
+        prompt: "Look at the list above! Which numbers belong to food ingredients?",
+        options: {
+          A: "(1) and (3)",
+          B: "(2) and (4)",
+          C: "(1) and (2)",
+          D: "(3) and (4)"
+        },
+        answer: "A"
+      },
+      {
+        id: 19,
+        topic: "Reading & Giving Directions",
+        stimulus: {
+          type: "passage",
+          title: "Visiting Bara & Going to Bara's House",
+          paragraphs: [
+            "Today is Sunday. Three friends (Pipit, Mita, and Edo) are visiting Bara at his house because Bara has a mild fever. Before going there, Pipit brings a basket of fresh apples. Mita stops at a bakery near the junction to buy a box of chocolate cookies. Meanwhile, Edo brings a comic book for Bara.",
+            { html: "They follow the directions to Bara's house: From the traditional market, go straight along <strong>Mawar Street</strong> until you reach <strong>Merpati Street</strong>. Turn right at the end of Merpati Street. Bara's house is on the left side, right across from the beautiful beach." }
+          ]
+        },
+        prompt: "How many friends visit Bara at his house?",
+        options: {
+          A: "Two friends",
+          B: "Three friends",
+          C: "Four friends",
+          D: "Five friends"
+        },
+        answer: "B"
+      },
+      {
+        id: 20,
+        topic: "Reading & Giving Directions",
+        stimulus: {
+          type: "passage",
+          title: "Visiting Bara & Going to Bara's House",
+          paragraphs: [
+            "Today is Sunday. Three friends (Pipit, Mita, and Edo) are visiting Bara at his house because Bara has a mild fever. Before going there, Pipit brings a basket of fresh apples. Mita stops at a bakery near the junction to buy a box of chocolate cookies. Meanwhile, Edo brings a comic book for Bara.",
+            { html: "They follow the directions to Bara's house: From the traditional market, go straight along <strong>Mawar Street</strong> until you reach <strong>Merpati Street</strong>. Turn right at the end of Merpati Street. Bara's house is on the left side, right across from the beautiful beach." }
+          ]
+        },
+        prompt: "What food does Pipit bring for Bara?",
+        options: {
+          A: "A box of chocolate cookies",
+          B: "A basket of fresh apples",
+          C: "A bowl of chicken soup",
+          D: "A bottle of orange juice"
+        },
+        answer: "B"
+      },
+      {
+        id: 21,
+        topic: "Reading & Giving Directions",
+        stimulus: {
+          type: "passage",
+          title: "Visiting Bara & Going to Bara's House",
+          paragraphs: [
+            "Today is Sunday. Three friends (Pipit, Mita, and Edo) are visiting Bara at his house because Bara has a mild fever. Before going there, Pipit brings a basket of fresh apples. Mita stops at a bakery near the junction to buy a box of chocolate cookies. Meanwhile, Edo brings a comic book for Bara.",
+            { html: "They follow the directions to Bara's house: From the traditional market, go straight along <strong>Mawar Street</strong> until you reach <strong>Merpati Street</strong>. Turn right at the end of Merpati Street. Bara's house is on the left side, right across from the beautiful beach." }
+          ]
+        },
+        prompt: "Where does Mita buy the cookies?",
+        options: {
+          A: "At the fruit stall",
+          B: "At a bakery",
+          C: "At the bookstore",
+          D: "At the post office"
+        },
+        answer: "B"
+      },
+      {
+        id: 22,
+        topic: "Reading & Giving Directions",
+        stimulus: {
+          type: "passage",
+          title: "Visiting Bara & Going to Bara's House",
+          paragraphs: [
+            "Today is Sunday. Three friends (Pipit, Mita, and Edo) are visiting Bara at his house because Bara has a mild fever. Before going there, Pipit brings a basket of fresh apples. Mita stops at a bakery near the junction to buy a box of chocolate cookies. Meanwhile, Edo brings a comic book for Bara.",
+            { html: "They follow the directions to Bara's house: From the traditional market, go straight along <strong>Mawar Street</strong> until you reach <strong>Merpati Street</strong>. Turn right at the end of Merpati Street. Bara's house is on the left side, right across from the beautiful beach." }
+          ]
+        },
+        prompt: "According to the directions, what is the name of the street they go straight along from the market?",
+        options: {
+          A: "Melati Street",
+          B: "Mawar Street",
+          C: "Anggrek Street",
+          D: "Kenanga Street"
+        },
+        answer: "B"
+      },
+      {
+        id: 23,
+        topic: "Reading & Giving Directions",
+        stimulus: {
+          type: "passage",
+          title: "Visiting Bara & Going to Bara's House",
+          paragraphs: [
+            "Today is Sunday. Three friends (Pipit, Mita, and Edo) are visiting Bara at his house because Bara has a mild fever. Before going there, Pipit brings a basket of fresh apples. Mita stops at a bakery near the junction to buy a box of chocolate cookies. Meanwhile, Edo brings a comic book for Bara.",
+            { html: "They follow the directions to Bara's house: From the traditional market, go straight along <strong>Mawar Street</strong> until you reach <strong>Merpati Street</strong>. Turn right at the end of Merpati Street. Bara's house is on the left side, right across from the beautiful beach." }
+          ]
+        },
+        prompt: "Where is Bara's house located in relation to the beach?",
+        options: {
+          A: "Behind the beach",
+          B: "Across from the beach",
+          C: "Far away from the beach",
+          D: "Inside the beach area"
+        },
+        answer: "B"
+      },
+      {
+        id: 24,
+        topic: "Reading & Giving Directions",
+        stimulus: {
+          type: "passage",
+          title: "Visiting Bara & Going to Bara's House",
+          paragraphs: [
+            "Today is Sunday. Three friends (Pipit, Mita, and Edo) are visiting Bara at his house because Bara has a mild fever. Before going there, Pipit brings a basket of fresh apples. Mita stops at a bakery near the junction to buy a box of chocolate cookies. Meanwhile, Edo brings a comic book for Bara.",
+            { html: "They follow the directions to Bara's house: From the traditional market, go straight along <strong>Mawar Street</strong> until you reach <strong>Merpati Street</strong>. Turn right at the end of Merpati Street. Bara's house is on the left side, right across from the beautiful beach." }
+          ]
+        },
+        prompt: "Which direction should they take at the end of Merpati Street?",
+        options: {
+          A: "Turn left",
+          B: "Turn right",
+          C: "Turn around",
+          D: "Stop and go back"
+        },
+        answer: "B"
+      },
+      {
+        id: 25,
+        topic: "Prepositions of Place",
+        stimulus: {
+          type: "quote",
+          html: "The bank is <strong><u>in front of</u></strong> the post office."
+        },
+        prompt: "Look at the sentence above! The underlined phrase means ....",
+        options: {
+          A: "di belakang",
+          B: "di depan",
+          C: "di antara",
+          D: "di sebelah kanan"
+        },
+        answer: "B"
+      },
+      {
+        id: 26,
+        topic: "Fruit Spelling",
+        stimulus: null,
+        prompt: "The correct English spelling for the fruit \"mangga\" is ....",
+        options: {
+          A: "manggo",
+          B: "mango",
+          C: "mengo",
+          D: "mangga"
+        },
+        answer: "B"
+      },
+      {
+        id: 27,
+        topic: "Supermarket Sections",
+        stimulus: null,
+        prompt: "Father wants to buy a dozen eggs at the supermarket. He goes to the dairy and ... section.",
+        options: {
+          A: "eggs",
+          B: "clothes",
+          C: "furniture",
+          D: "shoes"
+        },
+        answer: "A"
+      },
+      {
+        id: 28,
+        topic: "Polite Expressions",
+        stimulus: null,
+        prompt: "When the cashier gives you the change after paying for your groceries, the polite expression you should say is ....",
+        options: {
+          A: "\"I am sorry.\"",
+          B: "\"Thank you very much.\"",
+          C: "\"See you yesterday.\"",
+          D: "\"Good night.\""
+        },
+        answer: "B"
+      },
+      {
+        id: 29,
+        topic: "Kitchen Utensils",
+        stimulus: null,
+        prompt: "Andi is thirsty after playing football. He pours water into a ... to drink.",
+        options: {
+          A: "plate",
+          B: "glass",
+          C: "fork",
+          D: "pan"
+        },
+        answer: "B"
+      },
+      {
+        id: 30,
+        topic: "Eating Utensils",
+        stimulus: null,
+        prompt: "We usually use a ... and a fork to eat rice and side dishes neatly.",
+        options: {
+          A: "knife",
+          B: "spoon",
+          C: "ladle",
+          D: "spatula"
+        },
+        answer: "B"
+      },
+      {
+        id: 31,
+        topic: "Cooking Verbs",
+        stimulus: null,
+        prompt: "The English verb for \"mencampur\" ingredients in a bowl is ....",
+        options: {
+          A: "peel",
+          B: "mix",
+          C: "slice",
+          D: "boil"
+        },
+        answer: "B"
+      },
+      {
+        id: 32,
+        topic: "Giving Directions",
+        stimulus: null,
+        prompt: "How do you say \"belok kanan\" in English?",
+        options: {
+          A: "Turn left",
+          B: "Turn right",
+          C: "Go straight",
+          D: "Cross the street"
+        },
+        answer: "B"
+      },
+      {
+        id: 33,
+        topic: "Giving Directions",
+        stimulus: null,
+        prompt: "To tell someone to walk continuously without turning along a road, we say: \"Go ... along Jalan Sudirman.\"",
+        options: {
+          A: "straight",
+          B: "back",
+          C: "down",
+          D: "round"
+        },
+        answer: "A"
+      },
+      {
+        id: 34,
+        topic: "Traffic Direction Sign",
+        stimulus: {
+          type: "direction_sign",
+          title: "Traffic Direction Sign",
+          description: "Arrow pointing upwards and turning to the right side."
+        },
+        prompt: "Look at the direction sign above! The correct expression for the sign is ....",
+        options: {
+          A: "Turn left",
+          B: "Turn right",
+          C: "Do not enter",
+          D: "Go straight"
+        },
+        answer: "B"
+      },
+      {
+        id: 35,
+        topic: "Town Layout Map",
+        stimulus: {
+          type: "map_strip",
+          title: "Town Layout Map",
+          places: ["Elementary School", "Football Field", "Mosque"]
+        },
+        prompt: "Look at the map layout above! Based on the layout, the football field is located ... the elementary school and the mosque.",
+        options: {
+          A: "behind",
+          B: "between",
+          C: "under",
+          D: "inside"
+        },
+        answer: "B"
+      },
+      {
+        id: 36,
+        topic: "Writing Sentences",
+        stimulus: null,
+        prompt: "Which sentence expresses a favorite fruit and gives a simple, logical reason correctly?",
+        options: {
+          A: "My favorite fruit is watermelon because it is sweet, juicy, and refreshing.",
+          B: "My favorite fruit is carrot because it is a green vegetable.",
+          C: "My favorite fruit is frying pan because it is very hot.",
+          D: "My favorite fruit is ruler because it is long and straight."
+        },
+        answer: "A"
+      },
+      {
+        id: 37,
+        topic: "Fruits and Vegetables List",
+        stimulus: null,
+        prompt: "Which list contains five names of fruits or vegetables in English correctly?",
+        options: {
+          A: "Apple, mango, carrot, spinach, and tomato",
+          B: "Banana, plate, spoon, fork, and cabbage",
+          C: "Orange, grape, pencil, eraser, and onion",
+          D: "Papaya, melon, market, bakery, and potato"
+        },
+        answer: "A"
+      },
+      {
+        id: 38,
+        topic: "Procedure Sequence Markers",
+        stimulus: null,
+        prompt: "Choose the correct order of steps to make a fried egg using sequence markers!",
+        options: {
+          A: "First, heat the oil in a pan. Then, crack the egg into the pan. Next, add a pinch of salt. After that, flip the egg until cooked. Finally, serve it on a plate.",
+          B: "First, serve the egg on a plate. Then, wash the pan. Next, crack the egg. After that, turn on the stove. Finally, buy the egg at the shop.",
+          C: "First, add salt to the plate. Then, eat the raw egg. Next, heat the oil. After that, peel the egg. Finally, crack the egg.",
+          D: "First, crack the egg on the table. Then, pour water into the oil. Next, turn off the stove. After that, add sugar. Finally, throw the pan."
+        },
+        answer: "A"
+      },
+      {
+        id: 39,
+        topic: "Cooking Ingredients",
+        stimulus: null,
+        prompt: "Which group shows five main ingredients to make fried rice (nasi goreng) in English?",
+        options: {
+          A: "White rice, egg, garlic, sweet soy sauce, and cooking oil",
+          B: "Watermelon, mayonnaise, cheese, grape, and ice cubes",
+          C: "Bread, strawberry jam, butter, milk, and chocolate",
+          D: "Flour, yeast, banana, vanilla, and whipped cream"
+        },
+        answer: "A"
+      },
+      {
+        id: 40,
+        topic: "Direction Expressions",
+        stimulus: null,
+        prompt: "Which pair of English direction expressions and Indonesian meanings is completely correct?",
+        options: {
+          A: "Go straight (lurus terus), Turn left (belok kiri), Turn right (belok kanan)",
+          B: "Go straight (belok kanan), Turn left (lurus terus), Turn right (belok kiri)",
+          C: "Turn left (di seberang), Turn right (di belakang), Go straight (berhenti)",
+          D: "Cross the road (belok kiri), Go past (di bawah), Turn right (di atas)"
+        },
+        answer: "A"
+      }
+    ]
   }
 };
 
