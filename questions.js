@@ -1,4 +1,4 @@
-/* Bank Soal Kelas V SD: Bahasa Indonesia & PJOK (masing-masing 40 Soal Pilihan Ganda + Kunci Jawaban) */
+/* Bank Soal Kelas V SD: Bahasa Indonesia, PJOK, PLBJ, Bahasa Inggris, Seni Rupa, dan IPAS (masing-masing 40 Soal Pilihan Ganda + Kunci Jawaban) */
 window.QUIZ_BANK = {
   bahasa_indonesia: {
     id: "bahasa_indonesia",
@@ -2447,6 +2447,1068 @@ window.QUIZ_BANK = {
           D: "Cross the road (belok kiri), Go past (di bawah), Turn right (di atas)"
         },
         answer: "A"
+      }
+    ]
+  },
+
+  seni_rupa: {
+    id: "seni_rupa",
+    label: "Seni Rupa",
+    shortDesc: "SAS Ganjil (Unsur Rupa, Ritme, Proporsi, Komposisi)",
+    fullTitle: "Latihan Soal SAS Ganjil Seni Rupa",
+    subtitle: "Kelas V SD, Semester Ganjil (40 Soal)",
+    timePerQuestionSec: 60,
+    questions: [
+      {
+        id: 1,
+        topic: "Unsur Tekstur",
+        stimulus: null,
+        prompt: "Ketika kita meraba permukaan kulit batang pohon mangga di halaman sekolah, kita merasakan permukaan yang kasar dan tidak rata. Sifat atau nilai raba dari suatu permukaan benda dalam seni rupa disebut unsur ....",
+        options: {
+          A: "garis",
+          B: "tekstur",
+          C: "warna",
+          D: "ruang"
+        },
+        answer: "B"
+      },
+      {
+        id: 2,
+        topic: "Unsur Seni Rupa pada Gambar",
+        stimulus: null,
+        prompt: "Perhatikan sebuah gambar vas bunga di atas meja yang memiliki goresan lengkung di bagian tepinya, permukaan keramik yang mengilap licin, serta perpaduan cat biru dan putih. Tiga unsur seni rupa yang paling tampak pada gambar tersebut adalah ....",
+        options: {
+          A: "garis, tekstur, dan warna",
+          B: "ritme, proporsi, dan irama",
+          C: "keseimbangan, kesatuan, dan gelap terang",
+          D: "titik, nada, dan tempo"
+        },
+        answer: "A"
+      },
+      {
+        id: 3,
+        topic: "Apresiasi Sketsa Objek",
+        stimulus: null,
+        prompt: "Raka mengamati gambar sketsa kendi milik temannya yang memiliki goresan garis lengkung luwes serta arsiran tipis tebal sehingga tampak memiliki volume. Aspek keindahan yang patut diapresiasi sebagai kelebihan sketsa tersebut adalah ....",
+        options: {
+          A: "ukuran kertas gambar yang sangat mahal dan tebal",
+          B: "ketepatan goresan garis dan permainan gelap terang yang membuat objek tampak hidup",
+          C: "banyaknya coretan penghapus di seluruh sudut kertas",
+          D: "penggunaan warna-warna mencolok yang menutupi seluruh garis sketsa"
+        },
+        answer: "B"
+      },
+      {
+        id: 4,
+        topic: "Prinsip Ritme (Irama)",
+        stimulus: null,
+        prompt: "Sebuah hiasan dinding kelas disusun dengan urutan bentuk: segitiga -> lingkaran -> persegi -> segitiga -> lingkaran -> persegi secara berulang-ulang dengan jarak yang sama. Penerapan prinsip seni rupa yang ditunjukkan pada hiasan tersebut adalah ....",
+        options: {
+          A: "proporsi",
+          B: "ritme (irama)",
+          C: "gradasi",
+          D: "perspektif"
+        },
+        answer: "B"
+      },
+      {
+        id: 5,
+        topic: "Evaluasi Karya Motif Ritme",
+        stimulus: null,
+        prompt: "Setelah selesai membuat gambar motif hias dengan prinsip ritme, hal utama yang perlu diperhatikan saat mengevaluasi hasil karya sendiri adalah ....",
+        options: {
+          A: "meniru seluruh pola gambar milik teman sebangku agar sama persis",
+          B: "memeriksa keteraturan pengulangan bentuk, jarak antarpola, dan kerapian pewarnaan",
+          C: "menghitung berapa banyak pensil warna yang dihabiskan",
+          D: "membandingkan harga buku gambar dengan milik teman lain"
+        },
+        answer: "B"
+      },
+      {
+        id: 6,
+        topic: "Pengertian Prinsip Ritme",
+        stimulus: null,
+        prompt: "Dalam prinsip seni rupa, pengertian dari ritme (irama) yang paling tepat adalah ....",
+        options: {
+          A: "perbandingan ukuran antara bagian yang satu dengan bagian lain pada sebuah benda",
+          B: "pengulangan satu atau beberapa unsur seni rupa secara teratur dan terus-menerus sehingga menimbulkan kesan gerak",
+          C: "percampuran dua warna primer yang menghasilkan warna baru",
+          D: "batas luar dari suatu bidang gambar yang berbentuk persegi"
+        },
+        answer: "B"
+      },
+      {
+        id: 7,
+        topic: "Ritme Warna",
+        stimulus: null,
+        prompt: "Pagar taman sekolah dicat secara berselang-seling menggunakan urutan warna hijau, kuning, hijau, kuning, hijau, kuning dari ujung kiri ke ujung kanan. Objek tersebut menunjukkan penerapan ....",
+        options: {
+          A: "ritme warna",
+          B: "tekstur semu",
+          C: "proporsi tubuh",
+          D: "bidang tidak beraturan"
+        },
+        answer: "A"
+      },
+      {
+        id: 8,
+        topic: "Melanjutkan Pola Motif",
+        stimulus: null,
+        prompt: "Perhatikan susunan motif batik sederhana berikut: Bunga Merah -> Daun Hijau -> Bunga Merah -> Daun Hijau -> Bunga Merah -> ... . Motif selanjutnya yang tepat untuk melanjutkan pola pengulangan tersebut adalah ....",
+        options: {
+          A: "Bunga Merah",
+          B: "Daun Hijau",
+          C: "Batang Cokelat",
+          D: "Awan Biru"
+        },
+        answer: "B"
+      },
+      {
+        id: 9,
+        topic: "Ritme Bentuk dan Garis",
+        stimulus: null,
+        prompt: "Susunan anak tangga di gedung sekolah yang berjejer rapi dari lantai bawah menuju lantai atas dengan ukuran dan jarak yang seragam merupakan contoh nyata dari ....",
+        options: {
+          A: "ritme bentuk dan garis yang berulang secara teratur",
+          B: "warna primer yang dicampur menjadi warna sekunder",
+          C: "gambar ilustrasi cerita rakyat",
+          D: "tekstur lembut pada kain sutra"
+        },
+        answer: "A"
+      },
+      {
+        id: 10,
+        topic: "Ritme Bentuk Geometris",
+        stimulus: null,
+        prompt: "Kelompok Siti mengamati susunan ubin lantai keramik di koridor sekolah yang membentuk pola belah ketupat berulang-ulang. Hasil temuan eksplorasi tersebut menunjukkan bahwa lantai koridor sekolah memiliki ....",
+        options: {
+          A: "ritme bentuk geometris yang teratur",
+          B: "komposisi asimetris yang acak",
+          C: "tekstur kasar seperti batu alam",
+          D: "proporsi yang tidak seimbang"
+        },
+        answer: "A"
+      },
+      {
+        id: 11,
+        topic: "Prinsip Proporsi",
+        stimulus: null,
+        prompt: "Saat menggambar sebuah teko, ukuran pegangan dan corong teko dibuat sesuai dengan besar badan teko sehingga tampak wajar dan serasi. Prinsip seni rupa yang diterapkan pada gambar teko tersebut adalah ....",
+        options: {
+          A: "proporsi",
+          B: "tekstur",
+          C: "irama",
+          D: "gradasi"
+        },
+        answer: "A"
+      },
+      {
+        id: 12,
+        topic: "Keseimbangan Simetris",
+        stimulus: null,
+        prompt: "Penataan letak dua pot bunga dengan ukuran dan bentuk yang sama persis di sisi kiri dan sisi kanan pintu masuk ruang kelas merupakan penerapan prinsip komposisi keseimbangan ....",
+        options: {
+          A: "asimetris",
+          B: "simetris",
+          C: "bebas",
+          D: "kontras"
+        },
+        answer: "B"
+      },
+      {
+        id: 13,
+        topic: "Proporsi Ukuran Objek",
+        stimulus: null,
+        prompt: "Dalam menggambar alam benda berupa buah apel yang diletakkan di samping buah semangka, perbandingan proporsi yang tepat adalah ....",
+        options: {
+          A: "buah apel digambar jauh lebih besar daripada buah semangka",
+          B: "buah apel digambar lebih kecil daripada buah semangka sesuai ukuran aslinya",
+          C: "buah apel dan buah semangka digambar sama persis ukurannya",
+          D: "buah semangka digambar sekecil biji apel"
+        },
+        answer: "B"
+      },
+      {
+        id: 14,
+        topic: "Pengertian Komposisi",
+        stimulus: null,
+        prompt: "Penataan unsur-unsur rupa seperti garis, bentuk, warna, dan bidang dalam sebuah bidang gambar sehingga tampak teratur, harmonis, dan enak dipandang disebut ....",
+        options: {
+          A: "komposisi",
+          B: "tekstur",
+          C: "arsiran",
+          D: "sketsa"
+        },
+        answer: "A"
+      },
+      {
+        id: 15,
+        topic: "Apresiasi Komposisi & Proporsi",
+        stimulus: null,
+        prompt: "Budi menggambar kendi, gelas, dan piring buah di atas meja dengan susunan yang tidak berat sebelah serta ukuran antarobjek yang serasi. Kalimat apresiasi yang paling sesuai untuk karya Budi adalah ....",
+        options: {
+          A: '"Gambar ini kurang menarik karena semua benda diletakkan menumpuk di satu sudut."',
+          B: '"Karya gambarmu sangat baik karena komposisi bendanya seimbang dan proporsi ukuran kendi, gelas, serta piring terlihat wajar."',
+          C: '"Ukuran gelas terlihat jauh lebih besar dari kendi sehingga tampak aneh."',
+          D: '"Sebaiknya semua objek dihapus dan diganti dengan garis lurus saja."'
+        },
+        answer: "B"
+      },
+      {
+        id: 16,
+        topic: "Identifikasi Ciri Benda",
+        stimulus: null,
+        prompt: "Perhatikan pernyataan mengenai ciri-ciri benda berikut: (1) Permukaan kaca jendela terasa halus dan licin, (2) Batu bata memiliki tekstur lembut seperti kapas, (3) Buah jeruk memiliki bentuk menyerupai bola dan berwarna jingga, (4) Daun kering memiliki permukaan yang kasar dan kaku. Pernyataan yang benar ditunjukkan oleh nomor ....",
+        options: {
+          A: "(1), (2), dan (3)",
+          B: "(1), (3), dan (4)",
+          C: "(2), (3), dan (4)",
+          D: "(1), (2), dan (4)"
+        },
+        answer: "B"
+      },
+      {
+        id: 17,
+        topic: "Memperbaiki Pola Ritme",
+        stimulus: null,
+        prompt: "Pada papan mading kelas terdapat hiasan tepi berupa gambar bintang-bintang yang ukurannya tidak sama, jaraknya berantakan, dan warnanya acak. Cara yang paling tepat untuk memperbaiki susunan pola tersebut agar menunjukkan prinsip ritme adalah ....",
+        options: {
+          A: "menghapus semua bintang dan membiarkan tepi mading kosong",
+          B: "mengatur ulang gambar bintang dengan ukuran yang seragam, jarak yang teratur, dan urutan warna yang berulang",
+          C: "menumpuk semua gambar bintang di bagian tengah mading",
+          D: "mengganti ukuran bintang menjadi semakin acak dari kiri ke kanan"
+        },
+        answer: "B"
+      },
+      {
+        id: 18,
+        topic: "Refleksi Pembelajaran Seni",
+        stimulus: null,
+        prompt: "Setelah menyelesaikan tugas menggambar pola ritme, Dina menuliskan catatan di lembar refleksi mengenai bagian gambarnya yang masih kurang rapi serta rencana untuk berlatih membuat garis lebih teliti pada tugas berikutnya. Kegiatan yang dilakukan Dina termasuk ....",
+        options: {
+          A: "refleksi pembelajaran untuk mengevaluasi proses dan hasil berkarya sendiri",
+          B: "pameran karya seni rupa tingkat nasional",
+          C: "mengkritik karya teman secara berlebihan",
+          D: "menjiplak karya seni rupa dari buku pelajaran"
+        },
+        answer: "A"
+      },
+      {
+        id: 19,
+        topic: "Contoh Ritme di Sekolah",
+        stimulus: null,
+        prompt: "Perhatikan beberapa objek di lingkungan sekolah berikut: (1) Deretan tiang penyangga teras kelas yang berjarak sama, (2) Tumpukan sampah daun yang berserakan di halaman, (3) Susunan jendela kelas yang berjajar rapi dengan bentuk seragam, (4) Batu kerikil yang tersebar tidak beraturan di taman. Objek yang menunjukkan prinsip ritme ditunjukkan oleh nomor ....",
+        options: {
+          A: "(1) dan (2)",
+          B: "(1) dan (3)",
+          C: "(2) dan (4)",
+          D: "(3) dan (4)"
+        },
+        answer: "B"
+      },
+      {
+        id: 20,
+        topic: "Perbedaan Jenis Ritme",
+        stimulus: null,
+        prompt: "Perhatikan dua pola hias berikut: Pola A tersusun dari lingkaran merah -> lingkaran kuning -> lingkaran merah -> lingkaran kuning. Pola B tersusun dari segitiga besar -> segitiga sedang -> segitiga kecil -> segitiga besar -> segitiga sedang -> segitiga kecil. Perbedaan prinsip ritme pada kedua pola tersebut adalah ....",
+        options: {
+          A: "Pola A menggunakan pengulangan warna yang berbeda, sedangkan Pola B menggunakan pengulangan ukuran bentuk secara bertahap",
+          B: "Pola A tidak memiliki ritme, sedangkan Pola B memiliki ritme acak",
+          C: "Pola A menggunakan tekstur kasar, sedangkan Pola B menggunakan tekstur licin",
+          D: "Pola A dan Pola B sama-sama tidak memiliki pengulangan unsur rupa"
+        },
+        answer: "A"
+      },
+      {
+        id: 21,
+        topic: "Fungsi Pengulangan Unsur Rupa",
+        stimulus: null,
+        prompt: "Pengulangan unsur-unsur seni rupa seperti garis, bentuk, maupun warna secara teratur pada suatu bidang gambar memiliki hubungan erat dengan terbentuknya prinsip ....",
+        options: {
+          A: "ritme atau irama yang menciptakan kesan harmonis dan dinamis",
+          B: "warna gelap terang yang menutupi seluruh bidang",
+          C: "tekstur nyata yang hanya bisa diraba dengan tangan",
+          D: "perspektif titik hilang pada bangunan tinggi"
+        },
+        answer: "A"
+      },
+      {
+        id: 22,
+        topic: "Teknik Membuat Sketsa Awal",
+        stimulus: null,
+        prompt: "Dalam proses berkarya seni rupa, seorang siswa menyadari bahwa hasil gambarnya sering tampak kotor karena ia terlalu sering menekan pensil terlalu keras saat membuat sketsa awal. Hal yang perlu diperbaiki siswa tersebut dalam proses berkarya berikutnya adalah ....",
+        options: {
+          A: "menggunakan spidol hitam permanen sejak awal membuat sketsa",
+          B: "membuat garis sketsa awal secara tipis dan ringan agar mudah dihapus jika terjadi kesalahan",
+          C: "tidak pernah menghapus garis yang salah agar kertas tetap utuh",
+          D: "menekan pensil lebih keras lagi agar garis terlihat sangat tebal"
+        },
+        answer: "B"
+      },
+      {
+        id: 23,
+        topic: "Keseimbangan Asimetris",
+        stimulus: null,
+        prompt: "Perhatikan penataan benda di ruang kelas berikut: Di tengah meja guru diletakkan vas bunga, lalu di sebelah kiri diletakkan dua buku tebal, dan di sebelah kanan diletakkan tempat pensil serta kotak tisu sehingga kedua sisi tampak seimbang meskipun bentuk bendanya berbeda. Penataan tersebut menerapkan komposisi keseimbangan ....",
+        options: {
+          A: "simetris",
+          B: "asimetris",
+          C: "sentral",
+          D: "diagonal"
+        },
+        answer: "B"
+      },
+      {
+        id: 24,
+        topic: "Proporsi Tubuh Manusia",
+        stimulus: null,
+        prompt: "Saat menggambar sosok manusia secara utuh, perbandingan proporsi yang tepat antara bagian-bagian tubuh adalah ....",
+        options: {
+          A: "ukuran kepala digambar lebih besar daripada ukuran badan dan kaki",
+          B: "ukuran kepala, badan, tangan, dan kaki digambar sebanding dan serasi sesuai bentuk tubuh manusia",
+          C: "panjang telapak tangan digambar melebihi panjang kaki",
+          D: "lebar leher dibuat lebih lebar daripada bahu dan pinggang"
+        },
+        answer: "B"
+      },
+      {
+        id: 25,
+        topic: "Tujuan Prinsip Proporsi & Komposisi",
+        stimulus: null,
+        prompt: "Tujuan utama mempelajari prinsip proporsi dan komposisi sebelum menggambar alam benda adalah agar ....",
+        options: {
+          A: "gambar dapat selesai dalam waktu satu menit tanpa perlu diamati",
+          B: "susunan objek di dalam bidang gambar terlihat harmonis, seimbang, dan memiliki perbandingan ukuran yang wajar",
+          C: "semua objek digambar memenuhi satu sudut kertas saja",
+          D: "warna yang digunakan hanya terbatas pada warna hitam dan putih"
+        },
+        answer: "B"
+      },
+      {
+        id: 26,
+        topic: "Identifikasi Tekstur Halus",
+        stimulus: null,
+        prompt: "Benda di lingkungan sekolah berikut ini yang memiliki tekstur permukaan halus dan licin apabila diraba adalah ....",
+        options: {
+          A: "papan tulis whiteboard dan kaca jendela",
+          B: "batu bata dan kulit batang pohon",
+          C: "amplas dan dinding semen kasar",
+          D: "keset sabut kelapa dan kulit buah salak"
+        },
+        answer: "A"
+      },
+      {
+        id: 27,
+        topic: "Ritme Bidang Persegi Panjang",
+        stimulus: null,
+        prompt: "Susunan batu bata pada dinding sekolah yang dipasang berjajar rapi dan berulang-ulang dari bawah ke atas merupakan contoh keteraturan pengulangan unsur ....",
+        options: {
+          A: "bidang atau bentuk persegi panjang",
+          B: "warna pelangi yang berubah-ubah",
+          C: "garis lengkung yang tidak beraturan",
+          D: "titik-titik acak yang tersebar"
+        },
+        answer: "A"
+      },
+      {
+        id: 28,
+        topic: "Pengertian Refleksi Diri",
+        stimulus: null,
+        prompt: "Kegiatan menilai kembali kelebihan dan kekurangan hasil karya seni rupa milik diri sendiri setelah selesai berkarya disebut ....",
+        options: {
+          A: "refleksi diri",
+          B: "eksperimen warna",
+          C: "sketsa awal",
+          D: "arsiran silang"
+        },
+        answer: "A"
+      },
+      {
+        id: 29,
+        topic: "Unsur Bidang",
+        stimulus: null,
+        prompt: "Unsur seni rupa yang terbentuk dari hubungan beberapa garis yang saling terhubung sehingga memiliki ukuran panjang dan lebar (seperti segitiga, lingkaran, dan persegi) disebut ....",
+        options: {
+          A: "titik",
+          B: "bidang",
+          C: "tekstur",
+          D: "irama"
+        },
+        answer: "B"
+      },
+      {
+        id: 30,
+        topic: "Penerapan Ritme pada Batik",
+        stimulus: null,
+        prompt: "Motif kain batik tradisional yang memiliki susunan pola ceplok atau kawung yang berulang secara teratur di seluruh permukaan kain merupakan contoh penerapan prinsip ....",
+        options: {
+          A: "ritme (irama)",
+          B: "perspektif",
+          C: "tekstur kasar",
+          D: "gelap terang"
+        },
+        answer: "A"
+      },
+      {
+        id: 31,
+        topic: "Unsur Gambar Dekoratif",
+        stimulus: null,
+        prompt: "Untuk menciptakan sebuah karya gambar dekoratif yang indah dengan prinsip ritme, kita dapat menggabungkan beberapa unsur seni rupa seperti ....",
+        options: {
+          A: "garis, bidang, dan warna yang diulang secara teratur",
+          B: "suara, tempo, dan melodi lagu daerah",
+          C: "gerak tari, kostum, dan tata panggung",
+          D: "dialog, tokoh, dan alur cerita drama"
+        },
+        answer: "A"
+      },
+      {
+        id: 32,
+        topic: "Tekstur Semu",
+        stimulus: null,
+        prompt: "Tekstur yang apabila dilihat tampak kasar seperti kulit kayu, tetapi ketika diraba dengan tangan permukaannya ternyata rata dan halus (misalnya pada kertas foto kayu) disebut tekstur ....",
+        options: {
+          A: "nyata",
+          B: "semu",
+          C: "asli",
+          D: "kasar"
+        },
+        answer: "B"
+      },
+      {
+        id: 33,
+        topic: "Istilah Proporsi",
+        stimulus: null,
+        prompt: "Dalam kosakata seni rupa, istilah yang digunakan untuk menyebut keserasian perbandingan ukuran antara bagian satu dengan bagian lainnya maupun antara satu objek dengan objek lainnya disebut ....",
+        options: {
+          A: "proporsi",
+          B: "ritme",
+          C: "tekstur",
+          D: "gradasi"
+        },
+        answer: "A"
+      },
+      {
+        id: 34,
+        topic: "Hubungan Prinsip Menggambar",
+        stimulus: null,
+        prompt: "Kesimpulan yang tepat mengenai hubungan antara proporsi, komposisi, dan keseimbangan dalam menggambar objek adalah ....",
+        options: {
+          A: "ketiganya saling mendukung agar gambar memiliki ukuran objek yang wajar, tata letak harmonis, dan tidak berat sebelah",
+          B: "ketiganya hanya digunakan saat menggambar garis lurus menggunakan penggaris",
+          C: "proporsi dan komposisi tidak diperlukan jika gambar sudah diberi warna cerah",
+          D: "keseimbangan berarti semua objek harus diletakkan di bagian paling bawah kertas"
+        },
+        answer: "A"
+      },
+      {
+        id: 35,
+        topic: "Sikap Apresiasi Lukisan",
+        stimulus: null,
+        prompt: "Ketika mengamati lukisan pemandangan gunung dan sawah yang ditata dengan pembagian bidang langit, gunung, dan sawah yang serasi serta ukuran rumah petani yang proporsional, sikap apresiasi yang baik adalah ....",
+        options: {
+          A: "memuji keindahan tata letak komposisi serta keserasian ukuran objek pada lukisan tersebut",
+          B: "mencoret lukisan karena warnanya tidak sesuai keinginan kita",
+          C: "mengejek ukuran rumah yang terlihat lebih kecil daripada gunung di belakangnya",
+          D: "mengabaikan karya tersebut dan menganggapnya mudah dibuat siapa saja"
+        },
+        answer: "A"
+      },
+      {
+        id: 36,
+        topic: "Contoh Ritme Benda Sekolah",
+        stimulus: null,
+        prompt: "Contoh penerapan prinsip ritme melalui pengulangan bentuk pada benda-benda di lingkungan sekitar sekolah adalah ....",
+        options: {
+          A: "susunan genteng atap sekolah yang berjejer rapi dan deretan jeruji pagar besi",
+          B: "sebuah bola basket yang menggelinding sendirian di tengah lapangan",
+          C: "tumpukan tas siswa yang diletakkan sembarangan di sudut kelas",
+          D: "satu buah penghapus papan tulis yang tergeletak di meja guru"
+        },
+        answer: "A"
+      },
+      {
+        id: 37,
+        topic: "Kesan Ritme Garis Lengkung",
+        stimulus: null,
+        prompt: "Pengulangan unsur garis lengkung dan warna biru-putih secara teratur pada gambar gelombang air laut akan menimbulkan kesan ....",
+        options: {
+          A: "gerak mengalir yang hidup dan harmonis (ritme)",
+          B: "kaku, diam, dan terputus-putus",
+          C: "berantakan dan tidak memiliki pola",
+          D: "berat sebelah pada salah satu sisi kertas"
+        },
+        answer: "A"
+      },
+      {
+        id: 38,
+        topic: "Sikap Jujur dalam Refleksi",
+        stimulus: null,
+        prompt: "Saat mengisi lembar refleksi diri setelah praktik menggambar ritme, sikap jujur dalam mengevaluasi proses belajar ditunjukkan dengan cara ....",
+        options: {
+          A: "mengakui bagian pola yang masih kurang rapi dan menuliskan cara memperbaikinya pada karya berikutnya",
+          B: "menulis bahwa seluruh gambar sudah sempurna padahal masih banyak coretan kotor",
+          C: "menyalin jawaban lembar refleksi milik teman agar cepat selesai",
+          D: "menyalahkan pensil warna sebagai penyebab gambar kurang rapi"
+        },
+        answer: "A"
+      },
+      {
+        id: 39,
+        topic: "Pengayaan Karya Seni Rupa",
+        stimulus: null,
+        prompt: "Seorang siswa telah menguasai materi menggambar proporsi dan komposisi dasar dengan sangat baik. Langkah pengayaan yang tepat untuk mengembangkan kemampuan seni rupanya ke tingkat lebih tinggi adalah ....",
+        options: {
+          A: "mencoba menggambar komposisi alam benda yang lebih beragam (seperti gabungan buah, vas, dan kain) dengan teknik arsiran gelap terang",
+          B: "berhenti berlatih menggambar karena merasa sudah paling pandai di kelas",
+          C: "mengulang kembali latihan menarik garis lurus dasar sepanjang pelajaran",
+          D: "menjiplak gambar dari buku cerita tanpa mempelajari bentuk aslinya"
+        },
+        answer: "A"
+      },
+      {
+        id: 40,
+        topic: "Manfaat Penilaian Diri",
+        stimulus: null,
+        prompt: "Manfaat utama bagi siswa apabila rutin menilai perkembangan belajar diri sendiri setelah menyelesaikan setiap proyek karya seni rupa adalah ....",
+        options: {
+          A: "mengetahui kemajuan keterampilan yang sudah dicapai serta menentukan langkah latihan berikutnya agar karya semakin baik",
+          B: "mendapatkan nilai tertinggi tanpa perlu mengerjakan tugas praktik",
+          C: "menemukan kelemahan karya teman lain untuk dibandingkan",
+          D: "menghindari kritik dan masukan dari guru seni rupa"
+        },
+        answer: "A"
+      }
+    ]
+  },
+
+  ipas: {
+    id: "ipas",
+    label: "IPAS",
+    shortDesc: "SAS 1 (Geografis, Ekonomi, Ekosistem, Siklus Air)",
+    fullTitle: "Latihan Soal SAS 1 IPAS",
+    subtitle: "Kelas V SD, Ilmu Pengetahuan Alam dan Sosial (40 Soal)",
+    timePerQuestionSec: 60,
+    questions: [
+      {
+        id: 1,
+        topic: "Letak Geografis Indonesia",
+        stimulus: null,
+        prompt: "Berdasarkan letak geografisnya, wilayah Indonesia diapit oleh dua benua dan dua samudra, yaitu ....",
+        options: {
+          A: "Benua Asia dan Benua Afrika serta Samudra Hindia dan Samudra Atlantik",
+          B: "Benua Asia dan Benua Australia serta Samudra Hindia dan Samudra Pasifik",
+          C: "Benua Amerika dan Benua Australia serta Samudra Pasifik dan Samudra Arktik",
+          D: "Benua Eropa dan Benua Asia serta Samudra Atlantik dan Samudra Pasifik"
+        },
+        answer: "B"
+      },
+      {
+        id: 2,
+        topic: "Ekonomi Daerah Pesisir",
+        stimulus: null,
+        prompt: "Kegiatan ekonomi masyarakat yang memanfaatkan sumber daya alam di daerah pesisir pantai pada umumnya adalah ....",
+        options: {
+          A: "perkebunan teh dan sayur-mayur",
+          B: "penambangan batu bara dan emas",
+          C: "perikanan tangkap, budi daya rumput laut, dan tambak garam",
+          D: "peternakan sapi perah dan kerajinan kayu jati"
+        },
+        answer: "C"
+      },
+      {
+        id: 3,
+        topic: "Penyajian Data Pengamatan",
+        stimulus: null,
+        prompt: "Agar hasil pengamatan mengenai kenampakan alam dan potensi sumber daya di suatu daerah mudah dipahami oleh orang lain, cara penyajian yang paling tepat adalah ....",
+        options: {
+          A: "menuliskan semua data dalam satu paragraf panjang tanpa judul",
+          B: "menyajikannya dalam bentuk peta tematik, tabel, atau infografis yang rapi dan jelas",
+          C: "mengingatnya di dalam kepala tanpa perlu dicatat",
+          D: "menggambar secara acak tanpa memberi keterangan atau simbol"
+        },
+        answer: "B"
+      },
+      {
+        id: 4,
+        topic: "Kondisi Alam & Mata Pencaharian",
+        stimulus: null,
+        prompt: "Hubungan yang tepat antara kondisi alam dengan mata pencaharian masyarakat adalah ....",
+        options: {
+          A: "penduduk di dataran tinggi yang berhawa sejuk banyak bekerja sebagai petani kebun teh dan sayuran",
+          B: "penduduk di daerah pantai yang panas banyak bekerja sebagai pemetik daun teh",
+          C: "penduduk di tengah hutan lebat sebagian besar bekerja sebagai nelayan laut dalam",
+          D: "penduduk di lereng gunung berapi sebagian besar bekerja sebagai pembuat garam laut"
+        },
+        answer: "A"
+      },
+      {
+        id: 5,
+        topic: "Keragaman Budaya Daerah",
+        stimulus: null,
+        prompt: "Rumah adat Tongkonan dan upacara adat Rambu Solo merupakan bagian dari identitas budaya Indonesia yang berasal dari daerah ....",
+        options: {
+          A: "Sumatera Barat",
+          B: "Kalimantan Timur",
+          C: "Toraja, Sulawesi Selatan",
+          D: "Papua Pegunungan"
+        },
+        answer: "C"
+      },
+      {
+        id: 6,
+        topic: "Kelompok Kebutuhan Primer",
+        stimulus: null,
+        prompt: "Makanan bergizi, pakaian yang layak, dan rumah sebagai tempat tinggal termasuk ke dalam kelompok kebutuhan ....",
+        options: {
+          A: "tersier",
+          B: "sekunder",
+          C: "primer",
+          D: "mewah"
+        },
+        answer: "C"
+      },
+      {
+        id: 7,
+        topic: "Pengertian Kegiatan Ekonomi",
+        stimulus: null,
+        prompt: "Pengertian kegiatan ekonomi yang paling tepat adalah ....",
+        options: {
+          A: "segala aktivitas manusia untuk memenuhi kebutuhan hidupnya sehari-hari",
+          B: "kegiatan berolahraga bersama warga di lingkungan sekitar rumah",
+          C: "aktivitas wisata ke berbagai daerah untuk mengisi waktu liburan",
+          D: "kegiatan menjaga keamanan lingkungan pada malam hari"
+        },
+        answer: "A"
+      },
+      {
+        id: 8,
+        topic: "Dampak Penebangan Hutan Liar",
+        stimulus: null,
+        prompt: "Dampak langsung yang terjadi akibat penebangan pohon di hutan secara liar tanpa melakukan penanaman kembali (reboisasi) adalah ....",
+        options: {
+          A: "udara di sekitar menjadi semakin sejuk dan segar",
+          B: "hutan menjadi gundul sehingga mudah terjadi banjir bandang dan tanah longsor",
+          C: "populasi hewan liar di hutan bertambah banyak dengan cepat",
+          D: "cadangan air tanah meningkat drastis saat musim kemarau"
+        },
+        answer: "B"
+      },
+      {
+        id: 9,
+        topic: "Kegiatan Konsumsi",
+        stimulus: null,
+        prompt: "Ibu membeli beras, sayur, dan ikan di pasar untuk dimasak dan dimakan bersama keluarga di rumah. Kegiatan yang dilakukan Ibu dan keluarganya termasuk kegiatan ekonomi ....",
+        options: {
+          A: "produksi",
+          B: "distribusi",
+          C: "konsumsi",
+          D: "ekspor"
+        },
+        answer: "C"
+      },
+      {
+        id: 10,
+        topic: "Komponen Biotik Ekosistem",
+        stimulus: null,
+        prompt: "Perhatikan daftar komponen ekosistem berikut: (1) Padi, (2) Air, (3) Belalang, (4) Cahaya matahari, (5) Katak, (6) Tanah. Kelompok komponen biotik ditunjukkan oleh nomor ....",
+        options: {
+          A: "(1), (2), dan (3)",
+          B: "(1), (3), dan (5)",
+          C: "(2), (4), dan (6)",
+          D: "(3), (4), dan (5)"
+        },
+        answer: "B"
+      },
+      {
+        id: 11,
+        topic: "Simbiosis Mutualisme",
+        stimulus: null,
+        prompt: "Hubungan antara lebah yang mengisap nektar bunga dan bunga yang terbantu proses penyerbukannya disebut simbiosis ....",
+        options: {
+          A: "mutualisme",
+          B: "komensalisme",
+          C: "parasitisme",
+          D: "amensalisme"
+        },
+        answer: "A"
+      },
+      {
+        id: 12,
+        topic: "Peran dalam Rantai Makanan",
+        stimulus: null,
+        prompt: "Dalam sebuah rantai makanan di ekosistem sawah: Padi -> Tikus -> Ular -> Elang -> Pengurai. Peran ular dalam rantai makanan tersebut adalah sebagai ....",
+        options: {
+          A: "produsen",
+          B: "konsumen tingkat I",
+          C: "konsumen tingkat II",
+          D: "pengurai (dekomposer)"
+        },
+        answer: "C"
+      },
+      {
+        id: 13,
+        topic: "Keseimbangan Rantai Makanan",
+        stimulus: null,
+        prompt: "Pada rantai makanan Padi -> Tikus -> Ular -> Elang, jika populasi ular menurun drastis akibat perburuan liar, kemungkinan yang akan terjadi adalah ....",
+        options: {
+          A: "populasi tikus meningkat pesat dan hasil panen padi menurun",
+          B: "populasi tikus ikut punah dan populasi elang meningkat",
+          C: "hasil panen padi melimpah karena tikus tidak memiliki makanan",
+          D: "tidak ada perubahan sama sekali pada ekosistem sawah"
+        },
+        answer: "A"
+      },
+      {
+        id: 14,
+        topic: "Dampak Betonisasi Perkotaan",
+        stimulus: null,
+        prompt: "Penutupan seluruh permukaan tanah dengan beton dan aspal di daerah perkotaan dapat menimbulkan dampak buruk bagi siklus air, yaitu ....",
+        options: {
+          A: "mempercepat proses penguapan air laut",
+          B: "menghambat proses peresapan air hujan (infiltrasi) ke dalam tanah sehingga memicu banjir",
+          C: "meningkatkan jumlah awan hujan di pegunungan",
+          D: "membuat air sungai menjadi lebih jernih dan bebas sampah"
+        },
+        answer: "B"
+      },
+      {
+        id: 15,
+        topic: "Ciri Fisik Air Bersih",
+        stimulus: null,
+        prompt: "Ciri-ciri fisik air bersih yang layak digunakan untuk kebutuhan sehari-hari adalah ....",
+        options: {
+          A: "berwarna keruh kecokelatan, berbau lumpur, dan terasa asin",
+          B: "jernih, tidak berwarna, tidak berbau, dan tidak berasa",
+          C: "berwarna kekuningan, berbusa, dan bersuhu panas",
+          D: "jernih tetapi berbau menyengat dan terdapat banyak jentik nyamuk"
+        },
+        answer: "B"
+      },
+      {
+        id: 16,
+        topic: "Dampak Krisis Air Bersih",
+        stimulus: null,
+        prompt: "Dampak yang dialami masyarakat apabila suatu wilayah mengalami kekurangan air bersih dalam waktu yang lama adalah ....",
+        options: {
+          A: "hasil pertanian meningkat dan lingkungan menjadi subur",
+          B: "munculnya berbagai penyakit kulit dan pencernaan seperti diare serta gagal panen",
+          C: "kualitas udara menjadi semakin lembap dan dingin",
+          D: "cadangan air sumur warga bertambah penuh"
+        },
+        answer: "B"
+      },
+      {
+        id: 17,
+        topic: "Hilangnya Produsen Ekosistem",
+        stimulus: null,
+        prompt: "Jika seluruh tumbuhan hijau sebagai produsen di sebuah ekosistem hutan mati akibat kebakaran hebat, dampak yang akan terjadi pada rantai makanan adalah ....",
+        options: {
+          A: "hewan herbivora akan semakin gemuk dan berkembang biak",
+          B: "seluruh konsumen akan kehilangan sumber energi utama sehingga ekosistem terganggu atau rusak",
+          C: "hewan karnivora langsung berubah menjadi produsen",
+          D: "rantai makanan tetap berjalan normal tanpa hambatan"
+        },
+        answer: "B"
+      },
+      {
+        id: 18,
+        topic: "Energi Fosil & Pemanasan Global",
+        stimulus: null,
+        prompt: "Penggunaan sumber daya alam yang tidak dapat diperbarui seperti minyak bumi dan batu bara secara boros dan terus-menerus akan menimbulkan akibat jangka panjang berupa ....",
+        options: {
+          A: "cadangan energi fosil cepat habis dan memperparah pemanasan global",
+          B: "minyak bumi akan terbentuk kembali dalam waktu satu minggu",
+          C: "kualitas udara di bumi menjadi semakin bersih",
+          D: "harga bahan bakar menjadi gratis selamanya"
+        },
+        answer: "A"
+      },
+      {
+        id: 19,
+        topic: "Adaptasi Masyarakat terhadap Alam",
+        stimulus: null,
+        prompt: "Alasan utama kondisi alam di suatu daerah sangat memengaruhi jenis pekerjaan dan budaya masyarakat setempat adalah ....",
+        options: {
+          A: "masyarakat beradaptasi dengan memanfaatkan sumber daya alam yang tersedia di lingkungannya",
+          B: "pemerintah melarang masyarakat memilih pekerjaan di luar daerahnya",
+          C: "semua daerah di Indonesia memiliki kondisi tanah dan iklim yang sama persis",
+          D: "masyarakat tidak membutuhkan sumber daya alam untuk bertahan hidup"
+        },
+        answer: "A"
+      },
+      {
+        id: 20,
+        topic: "Karakteristik Dataran Rendah",
+        stimulus: null,
+        prompt: "Karakteristik kondisi alam daerah dataran rendah yang membedakannya dari dataran tinggi adalah ....",
+        options: {
+          A: "memiliki ketinggian di atas 1.000 meter di atas permukaan laut dan bersuhu sangat dingin",
+          B: "permukaan tanah relatif datar, ketinggian di bawah 200 meter di atas permukaan laut, dan cocok untuk permukiman serta pertanian padi",
+          C: "selalu tertutup salju abadi sepanjang tahun",
+          D: "memiliki tebing curam yang tidak dapat dilalui kendaraan"
+        },
+        answer: "B"
+      },
+      {
+        id: 21,
+        topic: "Kerusakan Ekosistem Laut",
+        stimulus: null,
+        prompt: "Menangkap ikan di laut menggunakan bom ikan dan pukat harimau merupakan tindakan yang dilarang karena berdampak buruk, yaitu ....",
+        options: {
+          A: "membuat terumbu karang tumbuh lebih cepat",
+          B: "merusak terumbu karang dan membunuh ikan-ikan kecil sehingga merusak ekosistem laut",
+          C: "menjaga kelestarian biota laut untuk generasi mendatang",
+          D: "meningkatkan jumlah populasi ikan di perairan dangkal"
+        },
+        answer: "B"
+      },
+      {
+        id: 22,
+        topic: "Kegiatan Distribusi",
+        stimulus: null,
+        prompt: 'Perhatikan pernyataan berikut: "Seorang kurir mengantarkan paket pakaian dari pabrik konveksi menuju toko-toko di berbagai kota." Kegiatan yang dilakukan kurir tersebut merupakan contoh kegiatan ....',
+        options: {
+          A: "produksi",
+          B: "konsumsi",
+          C: "distribusi",
+          D: "investasi"
+        },
+        answer: "C"
+      },
+      {
+        id: 23,
+        topic: "Prediksi Rantai Makanan Kebun",
+        stimulus: null,
+        prompt: "Di sebuah ekosistem kebun terdapat rantai makanan: Daun -> Ulat -> Burung Pipit -> Kucing. Jika banyak burung pipit ditangkap untuk diperjualbelikan, prediksi yang tepat adalah ....",
+        options: {
+          A: "jumlah ulat berkurang dan daun tumbuh semakin lebat",
+          B: "jumlah ulat meningkat tajam sehingga banyak tanaman rusak dimakan ulat",
+          C: "jumlah kucing meningkat pesat karena makanan melimpah",
+          D: "tidak ada perubahan pada jumlah ulat maupun tanaman"
+        },
+        answer: "B"
+      },
+      {
+        id: 24,
+        topic: "Tahap Kondensasi Siklus Air",
+        stimulus: null,
+        prompt: "Tahapan dalam siklus air ketika uap air di atmosfer mengalami pendinginan lalu berubah menjadi titik-titik air yang membentuk awan disebut ....",
+        options: {
+          A: "evaporasi",
+          B: "kondensasi",
+          C: "presipitasi",
+          D: "infiltrasi"
+        },
+        answer: "B"
+      },
+      {
+        id: 25,
+        topic: "Kebiasaan Menghemat Air",
+        stimulus: null,
+        prompt: "Kebiasaan menghemat air yang tepat saat menyiram tanaman atau membersihkan halaman rumah adalah ....",
+        options: {
+          A: "membiarkan keran selang mengalir terus-menerus meskipun sudah selesai digunakan",
+          B: "menggunakan air bekas cucian beras atau sayuran untuk menyiram tanaman di pagi atau sore hari",
+          C: "menyiram halaman yang berdebu menggunakan air minum kemasan setiap jam",
+          D: "mencuci kendaraan setiap hari dengan semprotan air bertekanan tinggi selama berjam-jam"
+        },
+        answer: "B"
+      },
+      {
+        id: 26,
+        topic: "Indonesia Negara Maritim",
+        stimulus: null,
+        prompt: "Karena sebagian besar wilayahnya berupa perairan laut yang luas dan memiliki ribuan pulau, Indonesia dijuluki sebagai negara ....",
+        options: {
+          A: "industri",
+          B: "maritim",
+          C: "daratan",
+          D: "kutub"
+        },
+        answer: "B"
+      },
+      {
+        id: 27,
+        topic: "Posisi Strategis Indonesia",
+        stimulus: null,
+        prompt: "Letak geografis Indonesia yang berada di persimpangan dua benua dan dua samudra menjadikan Indonesia sangat strategis di bidang ....",
+        options: {
+          A: "perdagangan dan pelayaran internasional",
+          B: "olahraga musim dingin",
+          C: "pertanian daerah gurun",
+          D: "penelitian kutub selatan"
+        },
+        answer: "A"
+      },
+      {
+        id: 28,
+        topic: "Indonesia Negara Agraris",
+        stimulus: null,
+        prompt: "Indonesia juga dikenal dengan julukan negara agraris karena ....",
+        options: {
+          A: "seluruh penduduknya bekerja sebagai pelaut",
+          B: "sebagian besar penduduknya bermata pencaharian di bidang pertanian dan memiliki tanah yang subur",
+          C: "memiliki empat musim yaitu semi, panas, gugur, dan dingin",
+          D: "tidak memiliki wilayah pegunungan sama sekali"
+        },
+        answer: "B"
+      },
+      {
+        id: 29,
+        topic: "Kegiatan Ekonomi Perindustrian",
+        stimulus: null,
+        prompt: "Kegiatan mengolah bahan mentah seperti kayu gelondongan menjadi barang jadi seperti meja dan kursi termasuk jenis kegiatan ekonomi di bidang ....",
+        options: {
+          A: "perindustrian / kerajinan",
+          B: "perikanan",
+          C: "pertambangan",
+          D: "pariwisata"
+        },
+        answer: "A"
+      },
+      {
+        id: 30,
+        topic: "Kegiatan Ekonomi Bidang Jasa",
+        stimulus: null,
+        prompt: "Seorang dokter yang memeriksa pasien dan seorang guru yang mengajar siswa di sekolah merupakan contoh kegiatan ekonomi di bidang ....",
+        options: {
+          A: "pertanian",
+          B: "peternakan",
+          C: "jasa",
+          D: "perkebunan"
+        },
+        answer: "C"
+      },
+      {
+        id: 31,
+        topic: "Pulau Besar Indonesia",
+        stimulus: null,
+        prompt: "Lima pulau besar yang ada di wilayah Negara Kesatuan Republik Indonesia adalah ....",
+        options: {
+          A: "Sumatera, Jawa, Kalimantan, Sulawesi, dan Papua",
+          B: "Sumatera, Bali, Lombok, Madura, dan Bangka",
+          C: "Jawa, Madura, Nias, Sumbawa, dan Flores",
+          D: "Kalimantan, Maluku, Timor, Halmahera, dan Belitung"
+        },
+        answer: "A"
+      },
+      {
+        id: 32,
+        topic: "Kebutuhan Sekunder",
+        stimulus: null,
+        prompt: "Sepeda, televisi, dan lemari es merupakan barang-barang yang dibeli untuk melengkapi kebutuhan pokok agar hidup lebih nyaman. Barang-barang tersebut termasuk kebutuhan ....",
+        options: {
+          A: "primer",
+          B: "sekunder",
+          C: "tersier",
+          D: "darurat"
+        },
+        answer: "B"
+      },
+      {
+        id: 33,
+        topic: "Pelaku Ekonomi Produsen",
+        stimulus: null,
+        prompt: "Seorang pembuat roti mengolah tepung terigu, telur, gula, dan mentega menjadi roti yang siap dijual. Pelaku kegiatan ekonomi tersebut disebut ....",
+        options: {
+          A: "produsen",
+          B: "distributor",
+          C: "konsumen",
+          D: "pembeli"
+        },
+        answer: "A"
+      },
+      {
+        id: 34,
+        topic: "Komponen Abiotik Ekosistem",
+        stimulus: null,
+        prompt: "Air, udara, tanah, suhu, dan cahaya matahari di dalam sebuah ekosistem termasuk ke dalam komponen ....",
+        options: {
+          A: "biotik",
+          B: "abiotik",
+          C: "produsen",
+          D: "konsumen"
+        },
+        answer: "B"
+      },
+      {
+        id: 35,
+        topic: "Kegiatan Perdagangan",
+        stimulus: null,
+        prompt: "Kegiatan membeli barang dari petani atau produsen lalu menjualnya kembali kepada masyarakat di pasar disebut kegiatan ....",
+        options: {
+          A: "perdagangan",
+          B: "perhutanan",
+          C: "pertambangan",
+          D: "perkebunan"
+        },
+        answer: "A"
+      },
+      {
+        id: 36,
+        topic: "Tahap Infiltrasi Siklus Air",
+        stimulus: null,
+        prompt: "Tahapan siklus air ketika air hujan yang jatuh ke permukaan bumi meresap ke dalam pori-pori tanah menjadi cadangan air tanah disebut ....",
+        options: {
+          A: "evaporasi",
+          B: "transpirasi",
+          C: "kondensasi",
+          D: "infiltrasi"
+        },
+        answer: "D"
+      },
+      {
+        id: 37,
+        topic: "Pencemaran Ekosistem Danau",
+        stimulus: null,
+        prompt: "Dalam sebuah ekosistem danau terdapat rantai makanan: Fitoplankton -> Ikan Kecil -> Ikan Besar -> Burung Bangau. Jika limbah pabrik dibuang ke danau sehingga semua fitoplankton mati, kemungkinan yang terjadi adalah ....",
+        options: {
+          A: "ikan kecil berkembang biak lebih cepat",
+          B: "ikan kecil kekurangan makanan dan mati, yang kemudian menurunkan populasi ikan besar dan burung bangau",
+          C: "burung bangau memakan limbah pabrik sebagai pengganti ikan",
+          D: "ekosistem danau menjadi semakin sehat dan seimbang"
+        },
+        answer: "B"
+      },
+      {
+        id: 38,
+        topic: "Pelestarian Sumber Daya Alam",
+        stimulus: null,
+        prompt: "Dua contoh kegiatan manusia yang mencerminkan pelestarian sumber daya alam adalah ....",
+        options: {
+          A: "melakukan reboisasi dan menerapkan sistem tebang pilih tanam",
+          B: "membuka lahan dengan cara membakar hutan dan membuang sampah ke sungai",
+          C: "menangkap ikan dengan racun dan menambang pasir secara liar",
+          D: "menggunakan kantong plastik sekali pakai dan membiarkan keran air bocor"
+        },
+        answer: "A"
+      },
+      {
+        id: 39,
+        topic: "Tahapan Siklus Air",
+        stimulus: null,
+        prompt: "Pasangan dua tahapan siklus air beserta penjelasan yang benar adalah ....",
+        options: {
+          A: "evaporasi adalah turunnya hujan, sedangkan presipitasi adalah penguapan air laut",
+          B: "evaporasi adalah penguapan air dari permukaan bumi akibat panas matahari, sedangkan presipitasi adalah jatuhnya titik-titik air dari awan ke bumi (hujan)",
+          C: "kondensasi adalah penyerapan air ke tanah, sedangkan infiltrasi adalah pembentukan awan",
+          D: "transpirasi adalah turunnya salju, sedangkan evaporasi adalah pembekuan air sungai"
+        },
+        answer: "B"
+      },
+      {
+        id: 40,
+        topic: "Contoh Produksi & Distribusi",
+        stimulus: null,
+        prompt: "Pasangan dua jenis kegiatan ekonomi beserta contohnya yang tepat adalah ....",
+        options: {
+          A: "produksi (makan siang di kantin) dan konsumsi (menjahit baju di pabrik)",
+          B: "produksi (petani menanam dan memanen padi) dan distribusi (pedagang menyalurkan beras ke warung-warung)",
+          C: "distribusi (memakai sepatu baru) dan konsumsi (mengirim barang dengan truk ekspedisi)",
+          D: "konsumsi (membuat kerajinan gerabah) dan produksi (membeli buku tulis di toko)"
+        },
+        answer: "B"
       }
     ]
   }

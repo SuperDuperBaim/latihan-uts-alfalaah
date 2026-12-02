@@ -69,6 +69,7 @@
   const btnNextQuestion = document.getElementById("btn-next-question");
 
   const resultModeNote = document.getElementById("result-mode-note");
+  const resultHeading = document.getElementById("result-heading");
   const resultStudentInfo = document.getElementById("result-student-info");
   const resultTierMessage = document.getElementById("result-tier-message");
   const resultScore100 = document.getElementById("result-score-100");
@@ -76,9 +77,18 @@
   const resultWrongRatio = document.getElementById("result-wrong-ratio");
   const resultQuizizzPoints = document.getElementById("result-quizizz-points");
   const resultBestStreak = document.getElementById("result-best-streak");
+  const btnPlayFromShare = document.getElementById("btn-play-from-share");
   const btnRetryAll = document.getElementById("btn-retry-all");
   const btnRetryWrong = document.getElementById("btn-retry-wrong");
   const btnChangePlayer = document.getElementById("btn-change-player");
+  const reviewPanel = document.getElementById("review-panel");
+  const btnSharePng = document.getElementById("btn-share-png");
+  const btnShareLink = document.getElementById("btn-share-link");
+  const btnShareNative = document.getElementById("btn-share-native");
+  const btnShareNativeLabel = document.getElementById("btn-share-native-label");
+  const shareUrlInput = document.getElementById("share-url-input");
+  const shareFeedback = document.getElementById("share-feedback");
+  const DEFAULT_DOC_TITLE = document.title;
 
   const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
   const reviewEmpty = document.getElementById("review-empty");
@@ -124,7 +134,8 @@
     lastAutoSec: 2,
     activeFilter: "all",
     undoHistoryBackup: null,
-    undoTimeoutId: null
+    undoTimeoutId: null,
+    currentResult: null
   };
 
   // Safe Storage Helpers
@@ -301,6 +312,9 @@
       el.hidden = !active;
       el.classList.toggle("screen--active", active);
     });
+    if (name !== "result") {
+      document.title = DEFAULT_DOC_TITLE;
+    }
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
@@ -350,7 +364,18 @@
       tdPoints.className = "tabular";
       tdPoints.textContent = `${entry.points.toLocaleString("id-ID")} poin`;
 
-      tr.append(tdName, tdClass, tdSubject, tdScore, tdCorrect, tdPoints);
+      const tdAction = document.createElement("td");
+      tdAction.dataset.label = "Aksi";
+      const shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "btn-link btn-table-share";
+      shareBtn.textContent = "Bagikan";
+      shareBtn.addEventListener("click", () => {
+        openHistoryResultCard(entry);
+      });
+      tdAction.appendChild(shareBtn);
+
+      tr.append(tdName, tdClass, tdSubject, tdScore, tdCorrect, tdPoints, tdAction);
       historyTbody.appendChild(tr);
     });
   }
@@ -975,7 +1000,7 @@
     }
   }
 
-  // Finish & Results
+  // Finish, Share & Results
   function getTierMessage(score100, subjectLabel) {
     if (score100 >= 90) {
       return `Luar biasa! Pemahaman materi ${subjectLabel} kamu sangat baik.`;
@@ -989,6 +1014,549 @@
     return "Tetap semangat berlatih! Pelajari pembahasan di bawah lalu ulangi kembali.";
   }
 
+  function getTierLabel(score100) {
+    if (score100 >= 90) return "Sangat Baik";
+    if (score100 >= 75) return "Bagus Sekali";
+    if (score100 >= 60) return "Cukup Baik";
+    return "Terus Berlatih";
+  }
+
+  function clampInt(val, min, max, fallback) {
+    const parsed = Number.parseInt(String(val), 10);
+    if (!Number.isFinite(parsed)) return fallback;
+    return Math.min(max, Math.max(min, parsed));
+  }
+
+  function slugifyFilename(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 32) || "siswa";
+  }
+
+  function formatShareDate(isoDate) {
+    if (!isoDate) return "";
+    const parsed = new Date(isoDate.length === 10 ? `${isoDate}T00:00:00` : isoDate);
+    if (Number.isNaN(parsed.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(parsed);
+    } catch {
+      return isoDate.slice(0, 10);
+    }
+  }
+
+  function buildShareUrl(resultData) {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("share", "1");
+    url.searchParams.set("n", resultData.name);
+    if (resultData.studentClass) {
+      url.searchParams.set("k", resultData.studentClass);
+    }
+    if (resultData.subjectId) {
+      url.searchParams.set("m", resultData.subjectId);
+    }
+    url.searchParams.set("s", String(resultData.score100));
+    url.searchParams.set("c", String(resultData.correctCount));
+    url.searchParams.set("t", String(resultData.totalQuestions));
+    url.searchParams.set("w", String(resultData.wrongCount));
+    url.searchParams.set("o", String(resultData.timeoutCount));
+    url.searchParams.set("p", String(resultData.points));
+    url.searchParams.set("b", String(resultData.bestStreak));
+    if (resultData.finishedAt) {
+      url.searchParams.set("d", String(resultData.finishedAt).slice(0, 10));
+    }
+    return url.toString();
+  }
+
+  function parseShareParams() {
+    let searchStr = window.location.search;
+    if (!searchStr && window.location.hash) {
+      const h = window.location.hash;
+      if (h.startsWith("#?")) searchStr = h.slice(1);
+      else if (h.startsWith("#share=")) searchStr = `?${h.slice(1)}`;
+    }
+    if (!searchStr) return null;
+
+    const params = new URLSearchParams(searchStr);
+    if (params.get("share") !== "1") return null;
+
+    const rawName = (params.get("n") || "").trim().slice(0, 60);
+    if (!rawName) return null;
+
+    const rawClass = (params.get("k") || "").trim().slice(0, 30);
+    const rawSubjId = (params.get("m") || "").trim();
+    const matchedSubject = QUIZ_BANK[rawSubjId] || null;
+    const subjectId = matchedSubject ? matchedSubject.id : "bahasa_indonesia";
+    const subjectLabel = matchedSubject
+      ? matchedSubject.label
+      : (rawSubjId ? rawSubjId.replace(/[_-]+/g, " ").slice(0, 40) : "Kuis Kelas V SD");
+
+    const defaultTotal = matchedSubject ? matchedSubject.questions.length : 40;
+    const totalQuestions = clampInt(params.get("t"), 1, 200, defaultTotal);
+    const score100 = clampInt(params.get("s"), 0, 100, 0);
+    const defaultCorrect = Math.round((score100 / 100) * totalQuestions);
+    const correctCount = clampInt(params.get("c"), 0, totalQuestions, defaultCorrect);
+    const remainingWrong = Math.max(0, totalQuestions - correctCount);
+    const wrongCount = clampInt(params.get("w"), 0, remainingWrong, remainingWrong);
+    const maxTimeout = Math.max(0, remainingWrong - wrongCount);
+    const timeoutCount = clampInt(params.get("o"), 0, maxTimeout, 0);
+    const points = clampInt(params.get("p"), 0, 1000000, 0);
+    const bestStreak = clampInt(params.get("b"), 0, totalQuestions, 0);
+    const rawDate = (params.get("d") || "").trim();
+    const finishedAt = /^\d{4}-\d{2}-\d{2}/.test(rawDate) ? rawDate.slice(0, 10) : "";
+
+    return {
+      name: rawName,
+      studentClass: rawClass,
+      subjectId,
+      subjectLabel,
+      score100,
+      correctCount,
+      totalQuestions,
+      wrongCount,
+      timeoutCount,
+      points,
+      bestStreak,
+      finishedAt,
+      mode: "full",
+      viewKind: "shared"
+    };
+  }
+
+  function clearShareUrlFromBrowser() {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("share")) {
+        url.search = "";
+        url.hash = "";
+        window.history.replaceState(null, "", url.toString());
+      }
+    } catch {
+      // Ignore history errors in restricted environments
+    }
+  }
+
+  function setShareFeedback(message, isError = false) {
+    if (!shareFeedback) return;
+    shareFeedback.textContent = message;
+    shareFeedback.classList.toggle("is-error", isError);
+  }
+
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback below
+      }
+    }
+    try {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(temp);
+      return copied;
+    } catch {
+      return false;
+    }
+  }
+
+  function buildShareSummaryText(resultData) {
+    const identity = resultData.studentClass
+      ? `${resultData.name} (${resultData.studentClass})`
+      : resultData.name;
+    return [
+      "Hasil Kuis Kelas V SD",
+      `Nama: ${identity}`,
+      `Mata Pelajaran: ${resultData.subjectLabel}`,
+      `Nilai Akhir: ${resultData.score100} / 100 (${resultData.correctCount}/${resultData.totalQuestions} benar, ${resultData.points.toLocaleString("id-ID")} poin)`
+    ].join("\n");
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function drawWrappedText(ctx, text, x, startY, maxWidth, lineHeight, maxLines) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    if (words.length === 0) return startY;
+
+    const lines = [];
+    let current = "";
+    for (let i = 0; i < words.length; i += 1) {
+      const candidate = current ? `${current} ${words[i]}` : words[i];
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        current = candidate;
+      } else {
+        if (current) lines.push(current);
+        current = words[i];
+        if (lines.length === maxLines - 1) {
+          const rest = words.slice(i + 1).join(" ");
+          let tail = rest ? `${current} ${rest}` : current;
+          while (tail.length > 3 && ctx.measureText(`${tail}...`).width > maxWidth) {
+            tail = tail.slice(0, -1);
+          }
+          lines.push(rest ? `${tail}...` : tail);
+          current = "";
+          break;
+        }
+      }
+    }
+    if (current) lines.push(current);
+
+    let y = startY;
+    lines.slice(0, maxLines).forEach((line) => {
+      ctx.fillText(line, x, y);
+      y += lineHeight;
+    });
+    return y;
+  }
+
+  function resolveCanvasTheme() {
+    const csRoot = window.getComputedStyle(document.documentElement);
+    const readVar = (name, fallback) => csRoot.getPropertyValue(name).trim() || fallback;
+    return {
+      paper: readVar("--color-paper", "#fcfdfe"),
+      paper2: readVar("--color-paper-2", "#f1f5f9"),
+      card: readVar("--color-card", "#ffffff"),
+      ink: readVar("--color-ink", "#1f2937"),
+      ink2: readVar("--color-ink-2", "#334155"),
+      muted: readVar("--color-muted", "#64748b"),
+      rule: readVar("--color-rule", "#cbd5e1"),
+      accent: readVar("--color-accent", "#1d4ed8"),
+      accentSoft: readVar("--color-accent-soft", "#dbeafe"),
+      accentSoftInk: readVar("--color-accent-soft-ink", "#1e3a8a")
+    };
+  }
+
+  async function renderScoreCardCanvas(resultData) {
+    if (document.fonts && document.fonts.ready) {
+      await Promise.race([
+        document.fonts.ready,
+        new Promise((resolve) => window.setTimeout(resolve, 400))
+      ]);
+    }
+
+    const theme = resolveCanvasTheme();
+    const width = 1200;
+    const height = 675;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      throw new Error("Canvas context tidak tersedia.");
+    }
+
+    const displayFont = '"Lexend", ui-sans-serif, system-ui, sans-serif';
+    const bodyFont = '"Figtree", ui-sans-serif, system-ui, sans-serif';
+
+    // Outer background + card frame
+    ctx.fillStyle = theme.paper2;
+    ctx.fillRect(0, 0, width, height);
+
+    drawRoundedRect(ctx, 32, 32, width - 64, height - 64, 24);
+    ctx.fillStyle = theme.card;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = theme.rule;
+    ctx.stroke();
+
+    // Top accent strip inside card
+    ctx.save();
+    drawRoundedRect(ctx, 32, 32, width - 64, height - 64, 24);
+    ctx.clip();
+    ctx.fillStyle = theme.accent;
+    ctx.fillRect(32, 32, width - 64, 10);
+    ctx.restore();
+
+    // Header pill + date
+    drawRoundedRect(ctx, 76, 74, 236, 40, 20);
+    ctx.fillStyle = theme.accentSoft;
+    ctx.fill();
+    ctx.fillStyle = theme.accentSoftInk;
+    ctx.font = `700 18px ${displayFont}`;
+    ctx.textBaseline = "middle";
+    ctx.fillText("Kartu Nilai Kelas V SD", 98, 95);
+
+    const formattedDate = formatShareDate(resultData.finishedAt) || formatShareDate(new Date().toISOString());
+    if (formattedDate) {
+      ctx.fillStyle = theme.muted;
+      ctx.font = `600 18px ${bodyFont}`;
+      ctx.textAlign = "right";
+      ctx.fillText(formattedDate, width - 76, 95);
+      ctx.textAlign = "left";
+    }
+
+    // Left student & subject identity
+    ctx.fillStyle = theme.muted;
+    ctx.font = `600 18px ${bodyFont}`;
+    ctx.fillText("Nama Siswa", 76, 152);
+
+    ctx.fillStyle = theme.ink;
+    const nameSize = resultData.name.length > 26 ? 38 : 46;
+    ctx.font = `700 ${nameSize}px ${displayFont}`;
+    const afterNameY = drawWrappedText(ctx, resultData.name, 76, 204, 670, nameSize + 10, 2);
+
+    const subIdentity = resultData.studentClass
+      ? `Kelas ${resultData.studentClass} - ${resultData.subjectLabel}`
+      : `Mata Pelajaran: ${resultData.subjectLabel}`;
+    ctx.fillStyle = theme.accentSoftInk;
+    ctx.font = `600 24px ${displayFont}`;
+    const afterSubY = drawWrappedText(ctx, subIdentity, 76, afterNameY + 12, 670, 32, 2);
+
+    ctx.fillStyle = theme.muted;
+    ctx.font = `400 20px ${bodyFont}`;
+    drawWrappedText(
+      ctx,
+      getTierMessage(resultData.score100, resultData.subjectLabel),
+      76,
+      afterSubY + 18,
+      670,
+      28,
+      2
+    );
+
+    // Right Score Box
+    const boxX = 804;
+    const boxY = 136;
+    const boxW = 320;
+    const boxH = 248;
+    drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 20);
+    ctx.fillStyle = theme.accentSoft;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = theme.accent;
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = theme.accentSoftInk;
+    ctx.font = `600 20px ${bodyFont}`;
+    ctx.fillText("Nilai Akhir", boxX + boxW / 2, boxY + 38);
+
+    ctx.fillStyle = theme.accent;
+    ctx.font = `700 104px ${displayFont}`;
+    ctx.fillText(String(resultData.score100), boxX + boxW / 2, boxY + 122);
+
+    ctx.fillStyle = theme.muted;
+    ctx.font = `600 22px ${displayFont}`;
+    ctx.fillText("dari 100", boxX + boxW / 2, boxY + 182);
+
+    const tierBadge = getTierLabel(resultData.score100);
+    drawRoundedRect(ctx, boxX + 60, boxY + 204, 200, 32, 16);
+    ctx.fillStyle = theme.card;
+    ctx.fill();
+    ctx.fillStyle = theme.accentSoftInk;
+    ctx.font = `700 16px ${displayFont}`;
+    ctx.fillText(tierBadge, boxX + boxW / 2, boxY + 221);
+
+    // Bottom 4 metrics strip
+    const metricsX = 76;
+    const metricsY = 428;
+    const metricsW = width - 152;
+    const metricsH = 126;
+    drawRoundedRect(ctx, metricsX, metricsY, metricsW, metricsH, 16);
+    ctx.fillStyle = theme.paper2;
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = theme.rule;
+    ctx.stroke();
+
+    const metricItems = [
+      { label: "Jawaban Benar", value: `${resultData.correctCount} / ${resultData.totalQuestions}` },
+      { label: "Salah / Habis", value: `${resultData.wrongCount} salah, ${resultData.timeoutCount} habis` },
+      { label: "Poin Kecepatan", value: `${resultData.points.toLocaleString("id-ID")} poin` },
+      { label: "Beruntun Terbaik", value: `${resultData.bestStreak} soal` }
+    ];
+
+    const colW = metricsW / metricItems.length;
+    ctx.textAlign = "left";
+    metricItems.forEach((item, idx) => {
+      const cx = metricsX + idx * colW;
+      if (idx > 0) {
+        ctx.beginPath();
+        ctx.moveTo(cx, metricsY + 18);
+        ctx.lineTo(cx, metricsY + metricsH - 18);
+        ctx.strokeStyle = theme.rule;
+        ctx.stroke();
+      }
+      ctx.fillStyle = theme.muted;
+      ctx.font = `600 17px ${bodyFont}`;
+      ctx.fillText(item.label, cx + 22, metricsY + 42);
+
+      ctx.fillStyle = theme.ink;
+      ctx.font = `700 24px ${displayFont}`;
+      ctx.fillText(item.value, cx + 22, metricsY + 84);
+    });
+
+    // Footer bar inside card
+    ctx.fillStyle = theme.muted;
+    ctx.font = `400 17px ${bodyFont}`;
+    ctx.fillText("Latihan Kuis Pilihan Ganda Kelas V SD (1 menit per soal)", 76, height - 64);
+
+    ctx.textAlign = "right";
+    ctx.fillText("Kartu Nilai Resmi Hasil Latihan", width - 76, height - 64);
+    ctx.textAlign = "left";
+
+    return canvas;
+  }
+
+  async function exportScoreCardPng(resultData) {
+    if (!resultData) return;
+    btnSharePng.disabled = true;
+    try {
+      const canvas = await renderScoreCardCanvas(resultData);
+      const fileName = `nilai-${slugifyFilename(resultData.name)}-${slugifyFilename(resultData.subjectLabel)}.png`;
+      const blob = await new Promise((resolve) => {
+        if (typeof canvas.toBlob === "function") {
+          canvas.toBlob((b) => resolve(b), "image/png");
+        } else {
+          resolve(null);
+        }
+      });
+
+      const downloadUrl = blob ? URL.createObjectURL(blob) : canvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      if (blob) {
+        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 4000);
+      }
+      setShareFeedback(`Kartu nilai PNG (${fileName}) berhasil diunduh.`);
+    } catch {
+      setShareFeedback("Gagal membuat gambar PNG di peramban ini. Silakan coba salin link nilai.", true);
+    } finally {
+      btnSharePng.disabled = false;
+    }
+  }
+
+  function displayResultSummary(resultData) {
+    state.currentResult = resultData;
+    const isShared = resultData.viewKind === "shared";
+    const isHistory = resultData.viewKind === "history";
+
+    if (isHistory && QUIZ_BANK[resultData.subjectId]) {
+      state.subjectId = resultData.subjectId;
+      state.studentName = resultData.name;
+      state.studentClass = resultData.studentClass || "";
+      syncSubjectUI();
+    }
+
+    if (resultHeading) {
+      if (isShared) resultHeading.textContent = "Kartu Nilai Dibagikan";
+      else if (isHistory) resultHeading.textContent = "Kartu Nilai Tersimpan";
+      else resultHeading.textContent = "Hasil Kuis Selesai";
+    }
+
+    if (isShared) {
+      resultModeNote.hidden = false;
+      resultModeNote.textContent = "Dibagikan melalui tautan";
+    } else if (resultData.mode === "retry-wrong") {
+      resultModeNote.hidden = false;
+      resultModeNote.textContent = "Mode Latihan Soal Belum Tepat";
+    } else {
+      resultModeNote.hidden = true;
+    }
+
+    const identityLine = resultData.studentClass
+      ? `${resultData.name} (${resultData.studentClass})`
+      : resultData.name;
+    resultStudentInfo.textContent = `${identityLine} - ${resultData.subjectLabel}`;
+
+    const baseTier = getTierMessage(resultData.score100, resultData.subjectLabel);
+    const niceDate = formatShareDate(resultData.finishedAt);
+    resultTierMessage.textContent = (isShared || isHistory) && niceDate
+      ? `Dikerjakan pada ${niceDate}. ${baseTier}`
+      : baseTier;
+
+    resultScore100.textContent = String(resultData.score100);
+    resultCorrectRatio.textContent = `${resultData.correctCount} / ${resultData.totalQuestions}`;
+    resultWrongRatio.textContent = `${resultData.wrongCount} salah, ${resultData.timeoutCount} habis`;
+    resultQuizizzPoints.textContent = `${resultData.points.toLocaleString("id-ID")} poin`;
+    resultBestStreak.textContent = `${resultData.bestStreak} soal`;
+
+    if (isShared) {
+      btnPlayFromShare.hidden = false;
+      btnRetryAll.hidden = true;
+      btnRetryWrong.hidden = true;
+      btnChangePlayer.hidden = true;
+    } else if (isHistory) {
+      btnPlayFromShare.hidden = true;
+      btnRetryAll.hidden = false;
+      btnRetryWrong.hidden = true;
+      btnChangePlayer.hidden = false;
+    } else {
+      btnPlayFromShare.hidden = true;
+      btnRetryAll.hidden = false;
+      btnChangePlayer.hidden = false;
+      const missedCount = state.records.filter((r) => !r.isCorrect).length;
+      if (missedCount > 0) {
+        btnRetryWrong.hidden = false;
+        btnRetryWrong.textContent = `Latih Soal Salah (${missedCount})`;
+      } else {
+        btnRetryWrong.hidden = true;
+      }
+    }
+
+    if (reviewPanel) {
+      reviewPanel.hidden = isShared || isHistory;
+    }
+
+    const shareUrl = buildShareUrl(resultData);
+    if (shareUrlInput) {
+      shareUrlInput.value = shareUrl;
+    }
+    setShareFeedback("");
+    document.title = `Nilai ${resultData.name}: ${resultData.score100}/100 (${resultData.subjectLabel}) - Kuis Kelas V SD`;
+  }
+
+  function openHistoryResultCard(entry) {
+    const matchedSubject = QUIZ_BANK[entry.subjectId] || null;
+    const total = entry.totalQuestions || (matchedSubject ? matchedSubject.questions.length : 40);
+    const correct = entry.correctCount || 0;
+    const wrongDefault = Math.max(0, total - correct);
+    displayResultSummary({
+      name: entry.name || "Siswa",
+      studentClass: entry.studentClass || "",
+      subjectId: entry.subjectId || "bahasa_indonesia",
+      subjectLabel: entry.subjectLabel || (matchedSubject ? matchedSubject.label : "Bahasa Indonesia"),
+      score100: entry.score100 || 0,
+      correctCount: correct,
+      totalQuestions: total,
+      wrongCount: Number.isFinite(entry.wrongCount) ? entry.wrongCount : wrongDefault,
+      timeoutCount: Number.isFinite(entry.timeoutCount) ? entry.timeoutCount : 0,
+      points: entry.points || 0,
+      bestStreak: Number.isFinite(entry.bestStreak) ? entry.bestStreak : 0,
+      finishedAt: entry.finishedAt || "",
+      mode: "full",
+      viewKind: "history"
+    });
+    showScreen("result");
+  }
+
   function finishQuiz() {
     stopAllTimers();
     playSound("finish");
@@ -998,26 +1566,26 @@
     const score100 = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
     const wrongCount = state.records.filter((r) => !r.isCorrect && !r.timedOut).length;
     const timeoutCount = state.records.filter((r) => r.timedOut).length;
-    const missedRecords = state.records.filter((r) => !r.isCorrect);
+    const finishedAt = new Date().toISOString();
 
-    resultModeNote.hidden = state.mode === "full";
-    const identityLine = state.studentClass
-      ? `${state.studentName} (${state.studentClass})`
-      : state.studentName;
-    resultStudentInfo.textContent = `${identityLine} - ${activeQuiz.label}`;
-    resultTierMessage.textContent = getTierMessage(score100, activeQuiz.label);
-    resultScore100.textContent = String(score100);
-    resultCorrectRatio.textContent = `${state.correctCount} / ${total}`;
-    resultWrongRatio.textContent = `${wrongCount} salah, ${timeoutCount} habis`;
-    resultQuizizzPoints.textContent = `${state.totalPoints.toLocaleString("id-ID")} poin`;
-    resultBestStreak.textContent = `${state.bestStreak} soal`;
+    const resultData = {
+      name: state.studentName,
+      studentClass: state.studentClass,
+      subjectId: activeQuiz.id,
+      subjectLabel: activeQuiz.label,
+      score100,
+      correctCount: state.correctCount,
+      totalQuestions: total,
+      wrongCount,
+      timeoutCount,
+      points: state.totalPoints,
+      bestStreak: state.bestStreak,
+      finishedAt,
+      mode: state.mode,
+      viewKind: "quiz"
+    };
 
-    if (missedRecords.length > 0) {
-      btnRetryWrong.hidden = false;
-      btnRetryWrong.textContent = `Latih Soal Salah (${missedRecords.length})`;
-    } else {
-      btnRetryWrong.hidden = true;
-    }
+    displayResultSummary(resultData);
 
     if (state.mode === "full") {
       const items = loadHistory();
@@ -1029,8 +1597,11 @@
         score100,
         correctCount: state.correctCount,
         totalQuestions: total,
+        wrongCount,
+        timeoutCount,
         points: state.totalPoints,
-        finishedAt: new Date().toISOString()
+        bestStreak: state.bestStreak,
+        finishedAt
       });
       saveHistory(items);
       renderHistory();
@@ -1225,6 +1796,7 @@
     state.studentName = studentNameInput.value.trim();
     state.studentClass = studentClassInput.value.trim();
 
+    clearShareUrlFromBrowser();
     const shouldShuffle = Boolean(shuffleCheckbox && shuffleCheckbox.checked);
     const list = shouldShuffle
       ? shuffleArray(activeQuiz.questions)
@@ -1238,6 +1810,7 @@
       openPauseModal(true);
     } else if (state.currentScreen === "result") {
       e.preventDefault();
+      clearShareUrlFromBrowser();
       showScreen("start");
     }
   });
@@ -1305,6 +1878,7 @@
   });
 
   btnChangePlayer.addEventListener("click", () => {
+    clearShareUrlFromBrowser();
     showScreen("start");
     studentNameInput.value = "";
     studentClassInput.value = "";
@@ -1313,6 +1887,72 @@
     nameFeedback.classList.remove("is-error");
     studentNameInput.focus();
   });
+
+  btnPlayFromShare.addEventListener("click", () => {
+    const sharedSubjectId = state.currentResult && QUIZ_BANK[state.currentResult.subjectId]
+      ? state.currentResult.subjectId
+      : state.subjectId;
+    state.subjectId = sharedSubjectId;
+    clearShareUrlFromBrowser();
+    syncSubjectUI();
+    showScreen("start");
+    studentNameInput.focus();
+  });
+
+  btnSharePng.addEventListener("click", () => {
+    exportScoreCardPng(state.currentResult);
+  });
+
+  btnShareLink.addEventListener("click", async () => {
+    if (!state.currentResult || !shareUrlInput) return;
+    const copied = await copyTextToClipboard(shareUrlInput.value);
+    if (copied) {
+      setShareFeedback("Link nilai disalin! Buka link ini untuk melihat kartu nama dan skor.");
+    } else {
+      shareUrlInput.focus();
+      shareUrlInput.select();
+      setShareFeedback("Salin manual link nilai pada kotak di atas.", true);
+    }
+  });
+
+  btnShareNative.addEventListener("click", async () => {
+    if (!state.currentResult || !shareUrlInput) return;
+    const shareUrl = shareUrlInput.value;
+    const summaryText = buildShareSummaryText(state.currentResult);
+    const title = `Nilai ${state.currentResult.name} (${state.currentResult.subjectLabel}): ${state.currentResult.score100}/100`;
+
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title,
+          text: summaryText,
+          url: shareUrl
+        });
+        setShareFeedback("Berhasil membuka menu bagikan perangkat.");
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          return;
+        }
+      }
+    }
+
+    const combined = `${summaryText}\nLihat kartu nilai: ${shareUrl}`;
+    const copied = await copyTextToClipboard(combined);
+    if (copied) {
+      setShareFeedback("Teks nama, skor, dan link berhasil disalin untuk dikirim.");
+    } else {
+      shareUrlInput.focus();
+      shareUrlInput.select();
+      setShareFeedback("Salin manual link nilai pada kotak di atas.", true);
+    }
+  });
+
+  if (shareUrlInput) {
+    shareUrlInput.addEventListener("click", () => {
+      shareUrlInput.select();
+    });
+  }
 
   filterTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -1379,9 +2019,20 @@
     if (savedSound === "0") {
       state.soundEnabled = false;
     }
+    if (btnShareNativeLabel) {
+      btnShareNativeLabel.textContent = typeof navigator.share === "function"
+        ? "Bagikan (WA / Sistem)"
+        : "Salin Ringkasan + Link";
+    }
     syncSoundUI();
     syncSubjectUI();
     renderHistory();
+
+    const sharedResult = parseShareParams();
+    if (sharedResult) {
+      displayResultSummary(sharedResult);
+      showScreen("result");
+    }
   }
 
   init();
