@@ -1,4 +1,4 @@
-/* Bank Soal Kelas V SD: Bahasa Indonesia, PJOK, PLBJ, Bahasa Inggris, Seni Rupa, dan IPAS (masing-masing 40 Soal Pilihan Ganda + Kunci Jawaban) */
+/* Bank Soal Kelas V SD: Bahasa Indonesia, PJOK, PLBJ, Bahasa Inggris, Seni Rupa, IPAS, dan Matematika (Pilihan Ganda + Kunci Jawaban) */
 window.QUIZ_BANK = {
   bahasa_indonesia: {
     id: "bahasa_indonesia",
@@ -3509,6 +3509,478 @@ window.QUIZ_BANK = {
           D: "konsumsi (membuat kerajinan gerabah) dan produksi (membeli buku tulis di toko)"
         },
         answer: "B"
+      }
+    ]
+  },
+
+  matematika: {
+    id: "matematika",
+    label: "Matematika",
+    shortDesc: "SAS Ganjil (Bilangan Cacah, FPB/KPK, Pecahan, Bangun Datar)",
+    fullTitle: "Latihan Soal SAS Ganjil Matematika",
+    subtitle: "Kelas V SD, Semester Ganjil (35 Soal)",
+    timePerQuestionSec: 60,
+    questions: [
+      {
+        id: 1,
+        topic: "Membaca Bilangan Cacah",
+        stimulus: null,
+        prompt: "Ayah membelikan Raka sepasang sepatu olahraga baru di toko. Pada label harga sepatu tersebut tertulis Rp84.500. Bilangan 84.500 dibaca ....",
+        options: {
+          A: "delapan puluh empat ribu lima puluh",
+          B: "delapan puluh empat ribu lima ratus",
+          C: "delapan puluh lima ribu empat ratus",
+          D: "delapan ratus empat puluh lima ribu"
+        },
+        answer: "B"
+      },
+      {
+        id: 2,
+        topic: "Mengurutkan Bilangan Cacah",
+        stimulus: {
+          type: "table",
+          headers: ["Mainan", "Robot", "Mobil-mobilan", "Boneka", "Puzzle"],
+          rows: [
+            ["Harga", "Rp45.750", "Rp42.900", "Rp45.250", "Rp43.500"]
+          ]
+        },
+        prompt: "Perhatikan daftar harga empat mainan pada tabel di atas. Urutan bilangan harga mainan dari yang terkecil ke terbesar adalah ....",
+        options: {
+          A: "42.900; 43.500; 45.750; 45.250",
+          B: "43.500; 42.900; 45.250; 45.750",
+          C: "42.900; 43.500; 45.250; 45.750",
+          D: "45.750; 45.250; 43.500; 42.900"
+        },
+        answer: "C"
+      },
+      {
+        id: 3,
+        topic: "Membandingkan Bilangan Cacah",
+        stimulus: null,
+        prompt: "Perhatikan dua kartu bilangan berikut: [ 67.450 ] dan [ 67.540 ]. Tanda perbandingan yang tepat untuk melengkapi kalimat 67.450 ... 67.540 adalah ....",
+        options: {
+          A: "<",
+          B: ">",
+          C: "=",
+          D: "≥"
+        },
+        answer: "A"
+      },
+      {
+        id: 4,
+        topic: "Kelipatan Persekutuan",
+        stimulus: null,
+        prompt: "Kelipatan persekutuan dari bilangan 4 dan 6 yang nilainya kurang dari 40 adalah ....",
+        options: {
+          A: "12 dan 24",
+          B: "6, 12, dan 24",
+          C: "12, 18, dan 36",
+          D: "12, 24, dan 36"
+        },
+        answer: "D"
+      },
+      {
+        id: 5,
+        topic: "Faktor Persekutuan Terbesar (FPB)",
+        stimulus: null,
+        prompt: "Ibu membuat 24 kue donat dan 36 kue bolu untuk dibagikan kepada tetangga dalam beberapa kotak dengan isi yang sama banyak. Faktor Persekutuan Terbesar (FPB) dari 24 dan 36 adalah ....",
+        options: {
+          A: "6",
+          B: "12",
+          C: "18",
+          D: "24"
+        },
+        answer: "B"
+      },
+      {
+        id: 6,
+        topic: "Penjumlahan Pecahan Berpenyebut Sama",
+        stimulus: null,
+        prompt: "Sebuah loyang pizza dipotong menjadi 8 bagian sama besar. Adik memakan 2 bagian (2/8) dan kakak memakan 3 bagian (3/8). Jumlah seluruh bagian pizza yang telah dimakan adalah ....",
+        options: {
+          A: "3/8",
+          B: "4/8",
+          C: "5/8",
+          D: "6/8"
+        },
+        answer: "C"
+      },
+      {
+        id: 7,
+        topic: "Penjumlahan Pecahan Berpenyebut Beda",
+        stimulus: null,
+        prompt: "Hasil penjumlahan dari pecahan 2/3 + 1/4 adalah ....",
+        options: {
+          A: "11/12",
+          B: "3/7",
+          C: "9/12",
+          D: "10/12"
+        },
+        answer: "A"
+      },
+      {
+        id: 8,
+        topic: "Pengurangan Pecahan",
+        stimulus: null,
+        prompt: "Ibu memiliki persediaan 3/4 kg gula pasir di dapur. Sebanyak 1/2 kg gula pasir digunakan untuk membuat teh manis. Sisa gula pasir Ibu sekarang adalah ....",
+        options: {
+          A: "1/8 kg",
+          B: "1/4 kg",
+          C: "1/2 kg",
+          D: "2/4 kg"
+        },
+        answer: "B"
+      },
+      {
+        id: 9,
+        topic: "Keliling Persegi Panjang",
+        stimulus: null,
+        prompt: "Sebuah papan tulis berbentuk persegi panjang memiliki panjang 18 cm dan lebar 12 cm pada gambar denah. Keliling persegi panjang tersebut adalah ....",
+        options: {
+          A: "30 cm",
+          B: "48 cm",
+          C: "54 cm",
+          D: "60 cm"
+        },
+        answer: "D"
+      },
+      {
+        id: 10,
+        topic: "Luas Belah Ketupat",
+        stimulus: null,
+        prompt: "Dina membuat hiasan dinding berbentuk belah ketupat dari kertas karton. Panjang kedua diagonalnya berturut-turut adalah 16 cm dan 14 cm. Luas hiasan dinding tersebut adalah ....",
+        options: {
+          A: "60 cm²",
+          B: "98 cm²",
+          C: "112 cm²",
+          D: "224 cm²"
+        },
+        answer: "C"
+      },
+      {
+        id: 11,
+        topic: "Nilai Tempat Bilangan Cacah",
+        stimulus: null,
+        prompt: "Perhatikan bilangan 73.825 dan pernyataan-pernyataan berikut: (1) Angka 7 menempati nilai tempat puluh ribuan. (2) Nilai angka 8 pada bilangan tersebut adalah 800. (3) Bilangan tersebut dibaca tujuh puluh tiga ribu delapan ratus lima puluh dua. (4) Angka 2 menempati nilai tempat ratusan. Pernyataan yang benar ditunjukkan oleh nomor ....",
+        options: {
+          A: "(1) dan (2)",
+          B: "(1) dan (3)",
+          C: "(2) dan (4)",
+          D: "(3) dan (4)"
+        },
+        answer: "A"
+      },
+      {
+        id: 12,
+        topic: "Menentukan Pasangan FPB",
+        stimulus: null,
+        prompt: "Pasangan bilangan berikut yang memiliki Faktor Persekutuan Terbesar (FPB) sama dengan 6 adalah ....",
+        options: {
+          A: "12 dan 18",
+          B: "12 dan 20",
+          C: "15 dan 25",
+          D: "18 dan 27"
+        },
+        answer: "A"
+      },
+      {
+        id: 13,
+        topic: "Kesamaan Nilai Pengurangan Pecahan",
+        stimulus: null,
+        prompt: "Perhatikan operasi pengurangan pecahan berikut: (1) 3/4 − 1/4 = 1/2, (2) 5/6 − 1/3 = 1/2, (3) 4/5 − 1/5 = 1/2, (4) 7/8 − 1/4 = 1/2. Dua pernyataan yang benar terkait kesamaan nilai operasi pengurangan pecahan adalah ....",
+        options: {
+          A: "(1) dan (2)",
+          B: "(1) dan (3)",
+          C: "(2) dan (4)",
+          D: "(3) dan (4)"
+        },
+        answer: "A"
+      },
+      {
+        id: 14,
+        topic: "Analisis Perbandingan Pecahan",
+        stimulus: null,
+        prompt: "Sebuah diagram batang A menunjukkan 5 bagian diarsir dari 6 bagian sama besar (5/6), sedangkan diagram B menunjukkan 1 bagian diarsir dari 2 bagian sama besar (1/2). Perhatikan pernyataan berikut: (1) Selisih pecahan A dan B adalah 1/3. (2) Pecahan B senilai dengan 3/6. (3) Hasil pengurangan pecahan A oleh B adalah 4/6. (4) Pecahan A lebih kecil daripada pecahan B. Dua pernyataan analisis yang benar adalah ....",
+        options: {
+          A: "(1) dan (3)",
+          B: "(1) dan (2)",
+          C: "(2) dan (4)",
+          D: "(3) dan (4)"
+        },
+        answer: "B"
+      },
+      {
+        id: 15,
+        topic: "Keliling dan Luas Persegi",
+        stimulus: null,
+        prompt: "Sebuah keramik berbentuk persegi memiliki panjang sisi 15 cm. Keliling dan luas keramik tersebut berturut-turut adalah ....",
+        options: {
+          A: "Keliling 30 cm dan Luas 225 cm²",
+          B: "Keliling 60 cm dan Luas 125 cm²",
+          C: "Keliling 60 cm dan Luas 225 cm²",
+          D: "Keliling 45 cm dan Luas 225 cm²"
+        },
+        answer: "C"
+      },
+      {
+        id: 16,
+        topic: "Angka Nilai Tempat Ribuan",
+        stimulus: null,
+        prompt: "Perhatikan kartu bilangan [ 92.641 ]. Angka yang menempati nilai tempat ribuan pada bilangan tersebut adalah ....",
+        options: {
+          A: "9",
+          B: "2",
+          C: "6",
+          D: "4"
+        },
+        answer: "B"
+      },
+      {
+        id: 17,
+        topic: "Identifikasi Bilangan Genap",
+        stimulus: null,
+        prompt: "Di sebuah klinik kesehatan terdapat empat nomor antrean yang tercatat di layar: 12.345, 12.348, 12.351, dan 12.357. Nomor antrean yang merupakan bilangan genap adalah ....",
+        options: {
+          A: "12.345",
+          B: "12.348",
+          C: "12.351",
+          D: "12.357"
+        },
+        answer: "B"
+      },
+      {
+        id: 18,
+        topic: "Kelipatan Persekutuan 6 dan 8",
+        stimulus: null,
+        prompt: "Bilangan di bawah ini yang merupakan kelipatan persekutuan dari 6 dan 8 adalah ....",
+        options: {
+          A: "18",
+          B: "32",
+          C: "48",
+          D: "54"
+        },
+        answer: "C"
+      },
+      {
+        id: 19,
+        topic: "Soal Cerita Penjumlahan Pecahan",
+        stimulus: null,
+        prompt: "Untuk membuat adonan kue, Ibu mencampurkan 1/2 kg tepung terigu dengan 2/5 kg tepung beras. Total berat campuran tepung tersebut adalah ....",
+        options: {
+          A: "3/7 kg",
+          B: "7/10 kg",
+          C: "8/10 kg",
+          D: "9/10 kg"
+        },
+        answer: "D"
+      },
+      {
+        id: 20,
+        topic: "Luas Jajargenjang",
+        stimulus: null,
+        prompt: "Sebuah bangun datar jajargenjang diketahui memiliki panjang alas 14 cm, tinggi 9 cm, dan sisi miring 11 cm. Informasi yang benar mengenai jajargenjang tersebut adalah ....",
+        options: {
+          A: "Luas jajargenjang tersebut adalah 154 cm²",
+          B: "Luas jajargenjang tersebut adalah 126 cm²",
+          C: "Luas jajargenjang tersebut adalah 99 cm²",
+          D: "Luas jajargenjang tersebut adalah 63 cm²"
+        },
+        answer: "B"
+      },
+      {
+        id: 21,
+        topic: "Nilai Tempat Puluh Ribuan",
+        stimulus: null,
+        prompt: "Pada bilangan cacah 58.394, angka 5 menempati nilai tempat ....",
+        options: {
+          A: "puluh ribuan",
+          B: "ribuan",
+          C: "ratusan",
+          D: "puluhan"
+        },
+        answer: "A"
+      },
+      {
+        id: 22,
+        topic: "Nilai Angka Bilangan",
+        stimulus: null,
+        prompt: "Nilai angka 6 pada bilangan 46.712 adalah ....",
+        options: {
+          A: "60",
+          B: "600",
+          C: "6.000",
+          D: "60.000"
+        },
+        answer: "C"
+      },
+      {
+        id: 23,
+        topic: "Operasi Hitung Uang Belanja",
+        stimulus: null,
+        prompt: "Budi membeli 3 buku tulis dengan harga Rp4.500 per buku dan 1 kotak pensil seharga Rp15.000. Jika Budi membayar dengan selembar uang Rp50.000, uang kembalian yang diterimanya adalah ....",
+        options: {
+          A: "Rp19.500",
+          B: "Rp21.500",
+          C: "Rp22.500",
+          D: "Rp28.500"
+        },
+        answer: "B"
+      },
+      {
+        id: 24,
+        topic: "Soal Cerita KPK Waktu",
+        stimulus: null,
+        prompt: "Lampu merah menyala setiap 6 detik sekali, sedangkan lampu kuning menyala setiap 8 detik sekali. Jika kedua lampu menyala bersamaan pada pukul 08.00.00, kedua lampu akan menyala bersamaan lagi pada pukul ....",
+        options: {
+          A: "08.00.12",
+          B: "08.00.14",
+          C: "08.00.18",
+          D: "08.00.24"
+        },
+        answer: "D"
+      },
+      {
+        id: 25,
+        topic: "Soal Cerita FPB Pembagian",
+        stimulus: null,
+        prompt: "Pak Guru memiliki 30 pensil dan 45 penghapus yang akan dibagikan sama banyak kepada siswa berprestasi. Jumlah siswa terbanyak yang dapat menerima alat tulis tersebut adalah ....",
+        options: {
+          A: "5 siswa",
+          B: "10 siswa",
+          C: "15 siswa",
+          D: "30 siswa"
+        },
+        answer: "C"
+      },
+      {
+        id: 26,
+        topic: "Penjumlahan Pecahan Campuran",
+        stimulus: null,
+        prompt: "Di atas sebuah timbangan diletakkan sekantong apel seberat 1/2 kg dan sekantong jeruk seberat 3/4 kg. Jumlah berat seluruh buah pada timbangan tersebut adalah ....",
+        options: {
+          A: "1 kg",
+          B: "1 1/4 kg",
+          C: "1 1/2 kg",
+          D: "1 3/4 kg"
+        },
+        answer: "B"
+      },
+      {
+        id: 27,
+        topic: "Operasi Campuran Pecahan",
+        stimulus: null,
+        prompt: "Ibu memiliki 3/4 kg tepung terigu, lalu membeli lagi 1/2 kg. Jika 5/8 kg tepung digunakan untuk memasak gorengan, sisa tepung Ibu sekarang adalah ....",
+        options: {
+          A: "5/8 kg",
+          B: "3/8 kg",
+          C: "7/8 kg",
+          D: "1/2 kg"
+        },
+        answer: "A"
+      },
+      {
+        id: 28,
+        topic: "Pengurangan Pecahan Berpenyebut Beda",
+        stimulus: null,
+        prompt: "Jarak rumah Rina ke sekolah adalah 2 km. Hari ini Rina menempuh jarak 3/4 km dengan berjalan kaki, lalu melanjutkan perjalanan 4/5 km dengan naik sepeda. Sisa jarak yang masih harus ditempuh Rina adalah ....",
+        options: {
+          A: "7/20 km",
+          B: "8/20 km",
+          C: "9/20 km",
+          D: "11/20 km"
+        },
+        answer: "C"
+      },
+      {
+        id: 29,
+        topic: "Luas Trapesium",
+        stimulus: null,
+        prompt: "Sebuah bangun datar trapesium memiliki panjang dua sisi sejajar masing-masing 10 cm dan 16 cm, serta tinggi 8 cm. Luas trapesium tersebut adalah ....",
+        options: {
+          A: "64 cm²",
+          B: "80 cm²",
+          C: "96 cm²",
+          D: "104 cm²"
+        },
+        answer: "D"
+      },
+      {
+        id: 30,
+        topic: "Luas Segitiga",
+        stimulus: null,
+        prompt: "Sebuah bendera regu pramuka berbentuk segitiga memiliki panjang alas 24 cm dan tinggi 15 cm. Luas kain bendera tersebut adalah ....",
+        options: {
+          A: "120 cm²",
+          B: "180 cm²",
+          C: "240 cm²",
+          D: "360 cm²"
+        },
+        answer: "B"
+      },
+      {
+        id: 31,
+        topic: "Mengurutkan Data Pengunjung",
+        stimulus: null,
+        prompt: "Data jumlah pengunjung perpustakaan daerah selama empat bulan adalah sebagai berikut: Januari 14.850 orang, Februari 15.200 orang, Maret 14.580 orang, dan April 15.050 orang. Urutan bulan dari pengunjung terbanyak hingga paling sedikit adalah ....",
+        options: {
+          A: "Februari, April, Januari, Maret",
+          B: "Februari, Januari, April, Maret",
+          C: "April, Februari, Januari, Maret",
+          D: "Maret, Januari, April, Februari"
+        },
+        answer: "A"
+      },
+      {
+        id: 32,
+        topic: "Selisih Bilangan Cacah",
+        stimulus: null,
+        prompt: "Hasil panen padi petani Desa Makmur bulan ini mencapai 75.400 kg, sedangkan bulan lalu mencapai 68.750 kg. Selisih hasil panen kedua bulan tersebut adalah ....",
+        options: {
+          A: "6.350 kg",
+          B: "6.550 kg",
+          C: "6.650 kg",
+          D: "7.650 kg"
+        },
+        answer: "C"
+      },
+      {
+        id: 33,
+        topic: "Pembagian Merata dengan FPB",
+        stimulus: null,
+        prompt: "Panitia bakti sosial menyiapkan 48 bungkus mi instan dan 60 kaleng susu untuk dibagikan kepada sebanyak-banyaknya keluarga dengan jumlah yang sama banyak. Banyak mi instan dan susu yang diterima setiap keluarga adalah ....",
+        options: {
+          A: "3 bungkus mi instan dan 5 kaleng susu",
+          B: "4 bungkus mi instan dan 5 kaleng susu",
+          C: "4 bungkus mi instan dan 6 kaleng susu",
+          D: "5 bungkus mi instan dan 4 kaleng susu"
+        },
+        answer: "B"
+      },
+      {
+        id: 34,
+        topic: "Hitung Campuran Pecahan Campuran",
+        stimulus: null,
+        prompt: "Persediaan minyak goreng di dapur adalah 1 1/2 liter. Ibu membeli lagi 3/4 liter, lalu menggunakannya sebanyak 1 1/4 liter untuk menggoreng. Sisa persediaan minyak goreng Ibu sekarang adalah ....",
+        options: {
+          A: "1/2 liter",
+          B: "3/4 liter",
+          C: "1 1/4 liter",
+          D: "1 liter"
+        },
+        answer: "D"
+      },
+      {
+        id: 35,
+        topic: "Luas Gabungan Bangun Datar",
+        stimulus: null,
+        prompt: "Sebuah taman bermain terdiri atas gabungan bangun persegi panjang (panjang 12 m, lebar 8 m) dan sebuah segitiga di salah satu sisinya (alas 8 m, tinggi 5 m). Luas gabungan taman tersebut adalah ....",
+        options: {
+          A: "96 m²",
+          B: "106 m²",
+          C: "116 m²",
+          D: "136 m²"
+        },
+        answer: "C"
       }
     ]
   }

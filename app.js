@@ -3,6 +3,7 @@
 
   const STORAGE_KEY_HISTORY = "web_soal_sd_v5_history_v1";
   const STORAGE_KEY_SOUND = "web_soal_sd_v5_sound_v1";
+  const STORAGE_KEY_SHARE_LOCK = "web_soal_sd_v5_share_lock_v1";
   const MAX_HISTORY_ITEMS = 15;
   const AUTO_ADVANCE_MS = 2200;
 
@@ -86,6 +87,7 @@
   const btnShareLink = document.getElementById("btn-share-link");
   const btnShareNative = document.getElementById("btn-share-native");
   const btnShareNativeLabel = document.getElementById("btn-share-native-label");
+  const shareLockBanner = document.getElementById("share-lock-banner");
   const shareUrlInput = document.getElementById("share-url-input");
   const shareFeedback = document.getElementById("share-feedback");
   const DEFAULT_DOC_TITLE = document.title;
@@ -103,6 +105,10 @@
   const btnAskQuit = document.getElementById("btn-ask-quit");
   const btnCancelQuit = document.getElementById("btn-cancel-quit");
   const btnConfirmQuit = document.getElementById("btn-confirm-quit");
+
+  const violationDialog = document.getElementById("violation-dialog");
+  const violationDesc = document.getElementById("violation-desc");
+  const btnRestartViolation = document.getElementById("btn-restart-violation");
 
   // App State
   const state = {
@@ -135,7 +141,12 @@
     activeFilter: "all",
     undoHistoryBackup: null,
     undoTimeoutId: null,
-    currentResult: null
+    currentResult: null,
+    sessionQuestions: [],
+    shareLocked: false,
+    violationActive: false,
+    violationCount: 0,
+    blurCheckTimer: null
   };
 
   // Safe Storage Helpers
@@ -169,6 +180,32 @@
 
   function saveHistory(items) {
     safeSetStorage(STORAGE_KEY_HISTORY, JSON.stringify(items.slice(0, MAX_HISTORY_ITEMS)));
+  }
+
+  function saveShareLock(resultData) {
+    safeSetStorage(STORAGE_KEY_SHARE_LOCK, JSON.stringify(resultData));
+  }
+
+  function loadShareLock() {
+    const raw = safeGetStorage(STORAGE_KEY_SHARE_LOCK);
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.name !== "string" || !parsed.name.trim()) {
+        return null;
+      }
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  function clearShareLock() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY_SHARE_LOCK);
+    } catch {
+      // Ignore storage errors
+    }
   }
 
   // Web Audio API Sound Effects (no external audio assets required)
@@ -457,7 +494,9 @@
     }
 
     stopAllTimers();
+    window.clearTimeout(state.blurCheckTimer);
     state.mode = mode;
+    state.sessionQuestions = questionList.slice();
     state.questions = questionList;
     state.durationMs = (activeQuiz.timePerQuestionSec || 60) * 1000;
     state.currentIndex = 0;
@@ -467,6 +506,7 @@
     state.totalPoints = 0;
     state.records = [];
     state.isPaused = false;
+    state.violationActive = false;
     quizStage.classList.remove("is-paused");
 
     preloadQuizImages(state.questions);
@@ -1445,7 +1485,11 @@
       if (blob) {
         window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 4000);
       }
-      setShareFeedback(`Kartu nilai PNG (${fileName}) berhasil diunduh.`);
+      if (state.shareLocked) {
+        unlockShareGate(`Kartu nilai PNG (${fileName}) berhasil diunduh. Tombol ulangi dan keluar kini terbuka.`);
+      } else {
+        setShareFeedback(`Kartu nilai PNG (${fileName}) berhasil diunduh.`);
+      }
     } catch {
       setShareFeedback("Gagal membuat gambar PNG di peramban ini. Silakan coba salin link nilai.", true);
     } finally {
@@ -1453,12 +1497,68 @@
     }
   }
 
+  function syncShareLockUI() {
+    const locked = state.shareLocked;
+    [btnRetryAll, btnRetryWrong, btnChangePlayer, brandLink].forEach((el) => {
+      if (!el) return;
+      if (locked) {
+        el.setAttribute("aria-disabled", "true");
+      } else {
+        el.removeAttribute("aria-disabled");
+      }
+    });
+
+    if (!shareLockBanner) return;
+
+    const resultKind = state.currentResult ? state.currentResult.viewKind : "";
+    const requiresLockContext = resultKind === "quiz" || resultKind === "locked-restore";
+
+    if (locked) {
+      shareLockBanner.hidden = false;
+      shareLockBanner.classList.remove("is-unlocked");
+      shareLockBanner.textContent = "Wajib bagikan hasil terlebih dahulu! Unduh Kartu (PNG) atau bagikan link nilaimu sebelum keluar, menutup, atau mengulang kuis.";
+    } else if (requiresLockContext) {
+      shareLockBanner.hidden = false;
+      shareLockBanner.classList.add("is-unlocked");
+      shareLockBanner.textContent = "Hasil sudah dibagikan. Sekarang kamu bisa mengulang kuis atau kembali memilih mata pelajaran.";
+    } else {
+      shareLockBanner.hidden = true;
+      shareLockBanner.classList.remove("is-unlocked");
+      shareLockBanner.textContent = "";
+    }
+  }
+
+  function unlockShareGate(message) {
+    const wasLocked = state.shareLocked;
+    state.shareLocked = false;
+    clearShareLock();
+    syncShareLockUI();
+    if (message) {
+      setShareFeedback(message, false);
+    } else if (wasLocked) {
+      setShareFeedback("Hasil nilai sudah dibagikan.", false);
+    }
+  }
+
+  function guardShareLockAction() {
+    if (!state.shareLocked) return false;
+    playSound("wrong");
+    setShareFeedback("Belum bisa keluar atau mengulang! Unduh Kartu (PNG) atau bagikan link nilaimu dulu di kotak ini.", true);
+    const shareBox = document.getElementById("share-box");
+    if (shareBox && typeof shareBox.scrollIntoView === "function") {
+      shareBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    btnSharePng.focus();
+    return true;
+  }
+
   function displayResultSummary(resultData) {
     state.currentResult = resultData;
     const isShared = resultData.viewKind === "shared";
     const isHistory = resultData.viewKind === "history";
+    const isLockedRestore = resultData.viewKind === "locked-restore";
 
-    if (isHistory && QUIZ_BANK[resultData.subjectId]) {
+    if ((isHistory || isLockedRestore) && QUIZ_BANK[resultData.subjectId]) {
       state.subjectId = resultData.subjectId;
       state.studentName = resultData.name;
       state.studentClass = resultData.studentClass || "";
@@ -1503,7 +1603,7 @@
       btnRetryAll.hidden = true;
       btnRetryWrong.hidden = true;
       btnChangePlayer.hidden = true;
-    } else if (isHistory) {
+    } else if (isHistory || isLockedRestore) {
       btnPlayFromShare.hidden = true;
       btnRetryAll.hidden = false;
       btnRetryWrong.hidden = true;
@@ -1522,7 +1622,7 @@
     }
 
     if (reviewPanel) {
-      reviewPanel.hidden = isShared || isHistory;
+      reviewPanel.hidden = isShared || isHistory || isLockedRestore;
     }
 
     const shareUrl = buildShareUrl(resultData);
@@ -1530,6 +1630,7 @@
       shareUrlInput.value = shareUrl;
     }
     setShareFeedback("");
+    syncShareLockUI();
     document.title = `Nilai ${resultData.name}: ${resultData.score100}/100 (${resultData.subjectLabel}) - Kuis Kelas V SD`;
   }
 
@@ -1585,6 +1686,8 @@
       viewKind: "quiz"
     };
 
+    state.shareLocked = true;
+    saveShareLock(resultData);
     displayResultSummary(resultData);
 
     if (state.mode === "full") {
@@ -1751,6 +1854,48 @@
     }
   }
 
+  function isExamGuardActive() {
+    return state.currentScreen === "quiz" && !state.violationActive;
+  }
+
+  function triggerFocusViolation() {
+    if (!isExamGuardActive()) return;
+    window.clearTimeout(state.blurCheckTimer);
+    state.violationActive = true;
+    state.violationCount += 1;
+    stopAllTimers();
+    state.isPaused = true;
+    quizStage.classList.add("is-paused");
+
+    if (pauseDialog && pauseDialog.open) {
+      pauseDialog.close();
+    }
+
+    playSound("wrong");
+    if (violationDesc) {
+      violationDesc.textContent = `Kamu terdeteksi membuka tab lain, jendela baru, atau aplikasi lain saat kuis berjalan. Sesuai aturan ujian, pengerjaan kuis harus diulang dari soal nomor 1 (pelanggaran ke-${state.violationCount}).`;
+    }
+
+    if (violationDialog && !violationDialog.open) {
+      violationDialog.showModal();
+    }
+    if (btnRestartViolation) {
+      btnRestartViolation.focus();
+    }
+  }
+
+  function restartFromFocusViolation() {
+    state.violationActive = false;
+    if (violationDialog && violationDialog.open) {
+      violationDialog.close();
+    }
+    const activeQuiz = getCurrentSubject();
+    const list = state.sessionQuestions.length > 0
+      ? state.sessionQuestions.slice()
+      : activeQuiz.questions.slice();
+    startQuizSession(list, state.mode);
+  }
+
   // Event Listeners
   soundToggleBtn.addEventListener("click", () => {
     state.soundEnabled = !state.soundEnabled;
@@ -1810,6 +1955,7 @@
       openPauseModal(true);
     } else if (state.currentScreen === "result") {
       e.preventDefault();
+      if (guardShareLockAction()) return;
       clearShareUrlFromBrowser();
       showScreen("start");
     }
@@ -1860,6 +2006,7 @@
   btnNextQuestion.addEventListener("click", advanceToNextQuestion);
 
   btnRetryAll.addEventListener("click", () => {
+    if (guardShareLockAction()) return;
     const activeQuiz = getCurrentSubject();
     const shouldShuffle = Boolean(shuffleCheckbox && shuffleCheckbox.checked);
     const list = shouldShuffle
@@ -1869,6 +2016,7 @@
   });
 
   btnRetryWrong.addEventListener("click", () => {
+    if (guardShareLockAction()) return;
     const wrongQuestions = state.records
       .filter((r) => !r.isCorrect)
       .map((r) => r.question);
@@ -1878,6 +2026,7 @@
   });
 
   btnChangePlayer.addEventListener("click", () => {
+    if (guardShareLockAction()) return;
     clearShareUrlFromBrowser();
     showScreen("start");
     studentNameInput.value = "";
@@ -1907,7 +2056,11 @@
     if (!state.currentResult || !shareUrlInput) return;
     const copied = await copyTextToClipboard(shareUrlInput.value);
     if (copied) {
-      setShareFeedback("Link nilai disalin! Buka link ini untuk melihat kartu nama dan skor.");
+      if (state.shareLocked) {
+        unlockShareGate("Link nilai disalin! Tombol ulangi dan keluar kini terbuka.");
+      } else {
+        setShareFeedback("Link nilai disalin! Buka link ini untuk melihat kartu nama dan skor.");
+      }
     } else {
       shareUrlInput.focus();
       shareUrlInput.select();
@@ -1928,7 +2081,11 @@
           text: summaryText,
           url: shareUrl
         });
-        setShareFeedback("Berhasil membuka menu bagikan perangkat.");
+        if (state.shareLocked) {
+          unlockShareGate("Hasil berhasil dibagikan! Tombol ulangi dan keluar kini terbuka.");
+        } else {
+          setShareFeedback("Berhasil membuka menu bagikan perangkat.");
+        }
         return;
       } catch (err) {
         if (err && err.name === "AbortError") {
@@ -1940,7 +2097,11 @@
     const combined = `${summaryText}\nLihat kartu nilai: ${shareUrl}`;
     const copied = await copyTextToClipboard(combined);
     if (copied) {
-      setShareFeedback("Teks nama, skor, dan link berhasil disalin untuk dikirim.");
+      if (state.shareLocked) {
+        unlockShareGate("Teks nama, skor, dan link berhasil disalin! Tombol ulangi dan keluar kini terbuka.");
+      } else {
+        setShareFeedback("Teks nama, skor, dan link berhasil disalin untuk dikirim.");
+      }
     } else {
       shareUrlInput.focus();
       shareUrlInput.select();
@@ -1952,7 +2113,53 @@
     shareUrlInput.addEventListener("click", () => {
       shareUrlInput.select();
     });
+    shareUrlInput.addEventListener("copy", () => {
+      if (state.shareLocked) {
+        unlockShareGate("Link nilai disalin! Tombol ulangi dan keluar kini terbuka.");
+      } else {
+        setShareFeedback("Link nilai disalin!");
+      }
+    });
   }
+
+  if (violationDialog) {
+    violationDialog.addEventListener("cancel", (e) => {
+      e.preventDefault();
+    });
+  }
+
+  if (btnRestartViolation) {
+    btnRestartViolation.addEventListener("click", restartFromFocusViolation);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && isExamGuardActive()) {
+      triggerFocusViolation();
+    }
+  });
+
+  window.addEventListener("blur", () => {
+    if (!isExamGuardActive()) return;
+    window.clearTimeout(state.blurCheckTimer);
+    state.blurCheckTimer = window.setTimeout(() => {
+      if (isExamGuardActive() && (document.hidden || !document.hasFocus())) {
+        triggerFocusViolation();
+      }
+    }, 120);
+  });
+
+  window.addEventListener("beforeunload", (e) => {
+    if (state.currentScreen === "quiz" || (state.currentScreen === "result" && state.shareLocked)) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+
+  document.addEventListener("contextmenu", (e) => {
+    if (state.currentScreen === "quiz") {
+      e.preventDefault();
+    }
+  });
 
   filterTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -1993,7 +2200,7 @@
 
   // Keyboard Shortcuts during Active Quiz
   document.addEventListener("keydown", (e) => {
-    if (state.currentScreen !== "quiz" || state.isPaused || pauseDialog.open) return;
+    if (state.currentScreen !== "quiz" || state.isPaused || state.violationActive || pauseDialog.open || (violationDialog && violationDialog.open)) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
 
     const key = e.key.toUpperCase();
@@ -2030,7 +2237,19 @@
 
     const sharedResult = parseShareParams();
     if (sharedResult) {
+      state.shareLocked = false;
       displayResultSummary(sharedResult);
+      showScreen("result");
+      return;
+    }
+
+    const lockedPendingResult = loadShareLock();
+    if (lockedPendingResult) {
+      state.shareLocked = true;
+      displayResultSummary({
+        ...lockedPendingResult,
+        viewKind: "locked-restore"
+      });
       showScreen("result");
     }
   }

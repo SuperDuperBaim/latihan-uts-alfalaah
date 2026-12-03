@@ -615,7 +615,8 @@ p {
   }
 }
 
-.btn:disabled {
+.btn:disabled,
+.btn[aria-disabled="true"] {
   opacity: 0.55;
   box-shadow: none;
 }
@@ -1472,6 +1473,31 @@ p {
   color: var(--color-wrong-ink);
 }
 
+.focus-rule-note {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-rule);
+  background-color: var(--color-paper-2);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+
+.share-lock-banner {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-warn);
+  background-color: var(--color-warn-soft);
+  color: var(--color-warn-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.share-lock-banner.is-unlocked {
+  border-color: var(--color-correct);
+  background-color: var(--color-correct-soft);
+  color: var(--color-correct-ink);
+}
+
 /* Review list */
 .review-head {
   display: flex;
@@ -1616,6 +1642,10 @@ p {
 
 .modal-desc {
   color: var(--color-ink-2);
+}
+
+.violation-title {
+  color: var(--color-wrong-ink);
 }
 
 .quit-confirm {

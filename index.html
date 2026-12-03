@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Latihan Kuis Kelas V SD (Bahasa Indonesia, PJOK, PLBJ, Bahasa Inggris, Seni Rupa, IPAS)</title>
-  <meta name="description" content="Latihan kuis interaktif Kelas V SD mata pelajaran Bahasa Indonesia, PJOK, PLBJ, Bahasa Inggris, Seni Rupa, dan IPAS dengan batas waktu 1 menit per soal, 40 soal pilihan ganda, hasil nilai langsung, dan fitur bagikan nilai.">
+  <title>Latihan Kuis Kelas V SD (7 Mata Pelajaran)</title>
+  <meta name="description" content="Latihan kuis interaktif Kelas V SD mata pelajaran Bahasa Indonesia, PJOK, PLBJ, Bahasa Inggris, Seni Rupa, IPAS, dan Matematika dengan batas waktu 1 menit per soal, hasil nilai langsung, dan fitur bagikan nilai.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@
         <div class="panel start-panel">
           <div class="start-header">
             <h1 id="start-heading">Latihan Kuis Kelas V SD</h1>
-            <p class="lead">Pilih mata pelajaran, isi namamu, lalu kerjakan 40 soal pilihan ganda.</p>
+            <p class="lead">Pilih mata pelajaran, isi namamu, lalu kerjakan seluruh soal pilihan ganda.</p>
           </div>
 
           <dl class="fact-strip" aria-label="Rincian latihan soal">
@@ -160,8 +160,19 @@
                     <span class="subject-meta">40 soal, SAS 1</span>
                   </span>
                 </label>
+                <label class="subject-card" for="subj-matematika">
+                  <input type="radio" id="subj-matematika" name="subject" value="matematika">
+                  <span class="subject-copy">
+                    <span class="subject-title">Matematika</span>
+                    <span class="subject-meta">35 soal, SAS Ganjil</span>
+                  </span>
+                </label>
               </div>
             </fieldset>
+
+            <p class="focus-rule-note" id="start-focus-note">
+              Aturan ujian: selama mengerjakan, jangan pindah tab atau membuka aplikasi lain (jika keluar halaman, muncul peringatan dan kuis mengulang dari soal nomor 1). Setelah selesai, kamu wajib membagikan nilaimu terlebih dahulu sebelum keluar.
+            </p>
 
             <div class="start-actions">
               <button type="submit" class="btn btn--primary btn--lg" id="btn-start-quiz">
@@ -261,7 +272,7 @@
 
           <div class="options-grid" id="options-grid" role="group" aria-label="Pilihan jawaban"></div>
 
-          <p class="kbd-hint" id="kbd-hint">Pintasan papan ketik: tekan huruf A, B, C, atau D (atau angka 1 sampai 4).</p>
+          <p class="kbd-hint" id="kbd-hint">Pintasan papan ketik: tekan A sampai D (atau 1 sampai 4). Jangan pindah tab/aplikasi atau kuis mengulang dari awal.</p>
         </div>
 
         <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite" hidden>
@@ -333,6 +344,7 @@
               <h2 class="share-title" id="share-heading">Bagikan Nilai</h2>
               <p class="share-desc">Unduh kartu nilai (PNG) atau bagikan link yang langsung menampilkan nama dan skormu.</p>
             </div>
+            <div class="share-lock-banner" id="share-lock-banner" role="status" aria-live="polite" hidden></div>
             <div class="share-actions">
               <button type="button" class="btn btn--primary btn--sm" id="btn-share-png">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -390,8 +402,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Latihan Kuis Kelas V SD (Bahasa Indonesia, PJOK, PLBJ, Bahasa Inggris, Seni Rupa, dan IPAS)</p>
-      <p>40 soal pilihan ganda per mata pelajaran dengan waktu 1 menit per soal.</p>
+      <p>Latihan Kuis Kelas V SD (Bahasa Indonesia, PJOK, PLBJ, Bahasa Inggris, Seni Rupa, IPAS, dan Matematika)</p>
+      <p>Soal pilihan ganda per mata pelajaran (35 sampai 40 butir) dengan waktu 1 menit per soal.</p>
     </div>
   </footer>
 
@@ -410,6 +422,16 @@
       <div class="modal-actions" id="pause-main-actions">
         <button type="button" class="btn btn--primary" id="btn-resume-quiz">Lanjutkan Kuis</button>
         <button type="button" class="btn btn--secondary" id="btn-ask-quit">Keluar ke Awal</button>
+      </div>
+    </div>
+  </dialog>
+  <!-- Dialog Peringatan Pindah Halaman / Tab -->
+  <dialog id="violation-dialog" class="modal-dialog" aria-labelledby="violation-title" aria-describedby="violation-desc">
+    <div class="modal-box">
+      <h2 class="violation-title" id="violation-title">Peringatan: Kamu Membuka Halaman Lain</h2>
+      <p class="modal-desc" id="violation-desc">Selama kuis berlangsung, kamu tidak diperbolehkan membuka tab lain, jendela baru, atau berpindah ke aplikasi lain. Sesuai aturan, pengerjaan kuis ini akan diulang dari soal nomor 1.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn--danger" id="btn-restart-violation">Mengerti, Ulangi dari Soal 1</button>
       </div>
     </div>
   </dialog>
